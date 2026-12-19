@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>SMS reminders · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../admin/css/admin.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="admin-home.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        ADMINISTRATOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="admin-home.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="admin-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Patients
+        </a>
+        <a href="admin-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Doctors
+        </a>
+        <a href="admin-lab.html">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>Lab staff
+        </a>
+        <a href="admin-tests.html">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Tests
+        </a>
+        <a href="admin-activity.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Activity log
+        </a>
+        <a aria-current="page" class="on" href="admin-messages.html">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages
+        </a>
+        <a href="admin-settings.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Settings
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / SMS reminders</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              A
+            </div>
+            <div>
+              Ayesha Rahman<small>Administrator</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>SMS reminders</h1>
+        <p class="sub">Appointment reminders sent 1 day and 1 hour before a visit. The text of a message is not stored here, and it never has clinical details.</p>
+        <div class="grid g4">
+          <div class="card stat">
+            <b>2</b><span>Sent today</span>
+          </div>
+          <div class="card stat">
+            <b>3</b><span>Scheduled</span>
+          </div>
+          <div class="card stat">
+            <b>1</b><span>Failed</span>
+          </div>
+          <div class="card stat">
+            <b>4</b><span>Turned reminders off</span>
+          </div>
+        </div>
+        <section class="card">
+          <h2>Message log</h2>
+          <form class="bar" method="get">
+            <label>Search<input name="search" placeholder="Patient or doctor" type="text"></label>
+            <label>
+              Status
+              <select name="status">
+                <option value="">All</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="sent">Sent</option>
+                <option value="failed">Failed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label>
+              Reminder
+              <select name="reminder">
+                <option value="">Both</option>
+                <option value="1day">1 day before</option>
+                <option value="1hour">1 hour before</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Filter</button>
+          </form>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Send time</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Reminder</th>
+                <th scope="col">Appointment</th>
+                <th scope="col">Status</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 Nov, 12:00</td>
+                <td>Shamim Reza</td>
+                <td>0191•••7788</td>
+                <td>1 hour</td>
+                <td>Dr. Tanvir Hasan, 1 Nov 13:00</td>
+                <td><span class="badge in">Scheduled</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>1 Nov, 11:00</td>
+                <td>Jamal Hossain</td>
+                <td>0161•••2200</td>
+                <td>1 day</td>
+                <td>Dr. Farzana Akter, 2 Nov 11:00</td>
+                <td><span class="badge in">Scheduled</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>1 Nov, 10:30</td>
+                <td>Nasima Begum</td>
+                <td>0151•••9091</td>
+                <td>1 day</td>
+                <td>Dr. Nusrat Jahan, 2 Nov 10:30</td>
+                <td><span class="badge in">Scheduled</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>1 Nov, 10:00</td>
+                <td>Tahmina Haque</td>
+                <td>0181•••4455</td>
+                <td>1 hour</td>
+                <td>Dr. Tanvir Hasan, 1 Nov 11:00</td>
+                <td><span class="badge rd">Failed</span></td>
+                <td>The SMS service did not answer.
+                  <form class="inline-form" method="post">
+                    <input name="csrf_token" type="hidden" value=""><input name="message_id" type="hidden" value="3"><button class="btn s" name="action" type="submit" value="retry">Retry</button>
+                  </form></td>
+              </tr>
+              <tr>
+                <td>1 Nov, 09:45</td>
+                <td>Sadia Islam</td>
+                <td>0181•••3344</td>
+                <td>1 hour</td>
+                <td>Dr. Nusrat Jahan, 1 Nov 11:00</td>
+                <td><span class="badge ok">Sent</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>1 Nov, 09:30</td>
+                <td>Rahim Uddin</td>
+                <td>0171•••5678</td>
+                <td>1 hour</td>
+                <td>Dr. Nusrat Jahan, 1 Nov 10:30</td>
+                <td><span class="badge ok">Sent</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>31 Oct, 11:00</td>
+                <td>Karim Sheikh</td>
+                <td>0171•••1010</td>
+                <td>1 day</td>
+                <td>Dr. Farzana Akter, 1 Nov 11:00</td>
+                <td><span class="badge gy">Cancelled</span></td>
+                <td>Appointment cancelled by the patient.</td>
+              </tr>
+              <tr>
+                <td>31 Oct, 10:30</td>
+                <td>Rahim Uddin</td>
+                <td>0171•••5678</td>
+                <td>1 day</td>
+                <td>Dr. Nusrat Jahan, 1 Nov 10:30</td>
+                <td><span class="badge ok">Sent</span></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>Showing 1 to 8 of 8</span>
+          </div>
+          <p class="hint">A failed message is tried again by the server up to 3 times. Use Retry only after that. If a patient has turned reminders off, no message is made at all.</p>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../admin/js/admin.js"></script>
+  </body>
+</html>

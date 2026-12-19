@@ -1,0 +1,883 @@
+/* CareNivo ADMINISTRATOR stylesheet
+   Used by: every admin-*.html page.
+   This file holds everything these pages need (colors, menu, cards, buttons, forms, tables) and nothing
+   from the other roles. The colors are saved at the top as variables, so you can change them in one place. */
+/* CLASS NAME GUIDE (what the short names mean)
+   .side = left menu          .main = right side of the page      .top = top bar        .wrap = page content box
+   .card = white box          .grid + .g2 .g21 .g12 .g3 .g4 .g32 = columns (.g21 means 2 parts + 1 part)
+   .btn = button  (.o outline, .w white, .d danger/red, .s small)
+   .badge = small label  (.ok green, .wn yellow, .rd red, .in blue, .gy grey)
+   .pt = patient bar on doctor pages     .hero = dark health card box     .alert = coloured message box
+   .f2 = form in two columns  .acts = row of buttons  .chips/.chip = filter buttons  .tabs = page tabs
+   .days/.slots = day and time choices (they are radio buttons)   .modal = pop-up (opens with :target)
+   .auth/.aside/.pane/.box1 = sign in and register pages           .err = error pages
+   .toolbar = chips on the left + one button on the right   .notes = notification list   .addrow = add-allergy row   .sr-only = text for screen readers only
+   .mut = grey text  .sub = grey line under a title  .hint = small help text  .tr = text on the right
+*/
+
+:root {
+  --navy:#142f3b;
+  --navy2:#28515a;
+  --teal:#007f78;
+  --tint:#e7f5f2;
+  --bg:#f4f7f8;
+  --bd:#dce6e8;
+  --line:#c4d5da;
+  --mut:#5d737e
+}
+
+* {
+  box-sizing:border-box
+}
+
+body {
+  margin:0;
+  font:16px/1.55 Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--navy);
+  background:var(--bg)
+}
+
+a {
+  color:var(--teal);
+  text-decoration:none;
+  font-weight:600
+}
+
+a:hover {
+  text-decoration:underline
+}
+
+svg {
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none
+}
+
+:focus-visible {
+  outline:2px solid var(--teal);
+  outline-offset:2px
+}
+
+.side {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:240px;
+  background:var(--navy);
+  color:#cfe0e3;
+  padding:20px 12px;
+  display:flex;
+  flex-direction:column;
+  overflow:auto
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+  padding:0 8px
+}
+
+.brand:hover {
+  text-decoration:none
+}
+
+.brand svg {
+  width:26px;
+  height:26px;
+  color:#3fd0c4
+}
+
+.role {
+  font-size:12px;
+  letter-spacing:.1em;
+  color:#8fb1b8;
+  padding:2px 8px 18px;
+  font-weight:600
+}
+
+.side nav a {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 12px;
+  border-radius:8px;
+  color:#cfe0e3;
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:2px
+}
+
+.side nav a:hover,
+.side nav a.on {
+  background:var(--navy2);
+  color:#fff;
+  text-decoration:none
+}
+
+.foot {
+  margin-top:auto;
+  border-top:1px solid var(--navy2);
+  padding-top:10px
+}
+
+.main {
+  margin-left:240px;
+  min-height:100vh
+}
+
+.top {
+  height:60px;
+  background:#fff;
+  border-bottom:1px solid var(--bd);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 32px;
+  color:var(--mut);
+  font-size:15px
+}
+
+.top .rt {
+  display:flex;
+  align-items:center;
+  gap:18px
+}
+
+.user {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--navy);
+  font-size:15px;
+  font-weight:600;
+  line-height:1.2
+}
+
+.user small {
+  display:block;
+  color:var(--mut);
+  font-weight:400;
+  font-size:13px
+}
+
+.av {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--tint);
+  color:var(--teal);
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:700
+}
+
+.wrap {
+  max-width:1180px;
+  margin:0 auto;
+  padding:28px 32px 56px
+}
+
+h1 {
+  font-size:30px;
+  margin:0 0 4px;
+  line-height:1.2
+}
+
+.sub {
+  margin:0 0 22px;
+  color:var(--mut)
+}
+
+.card {
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px
+}
+
+.card h2 {
+  font-size:18px;
+  margin:0 0 14px
+}
+
+.card>p {
+  color:var(--mut);
+  margin:0 0 12px
+}
+
+.grid {
+  display:grid;
+  gap:20px;
+  align-items:start;
+  margin-bottom:20px
+}
+
+.grid>.card {
+  margin-bottom:0
+}
+
+.g2 {
+  grid-template-columns:1fr 1fr
+}
+
+.g21 {
+  grid-template-columns:2fr 1fr
+}
+
+.g4 {
+  grid-template-columns:repeat(4,1fr)
+}
+
+.stat b {
+  display:block;
+  font-size:32px;
+  line-height:1.1
+}
+
+.stat span {
+  color:var(--mut)
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:8px;
+  border:1px solid var(--teal);
+  background:var(--teal);
+  color:#fff;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.2;
+  cursor:pointer;
+  white-space:nowrap
+}
+
+.btn:hover {
+  text-decoration:none;
+  filter:brightness(1.08)
+}
+
+.btn.o {
+  background:#fff;
+  color:var(--teal)
+}
+
+.btn.d {
+  background:#fff;
+  color:#b42323;
+  border-color:#e2b4b4
+}
+
+.btn.s {
+  padding:8px 14px;
+  font-size:14px
+}
+
+.acts {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:6px
+}
+
+.cellacts {
+  display:flex;
+  gap:8px;
+  align-items:center
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:15px
+}
+
+th {
+  background:var(--bg);
+  color:var(--mut);
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  text-align:left;
+  padding:11px 12px
+}
+
+th:first-child {
+  border-radius:8px 0 0 8px
+}
+
+th:last-child {
+  border-radius:0 8px 8px 0
+}
+
+td {
+  padding:14px 12px;
+  border-bottom:1px solid var(--bd);
+  vertical-align:middle
+}
+
+tr:last-child td {
+  border-bottom:0
+}
+
+td input,
+td select {
+  margin:0;
+  padding:9px 10px
+}
+
+.badge {
+  display:inline-block;
+  padding:3px 11px;
+  border-radius:99px;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap
+}
+
+.ok {
+  background:var(--tint);
+  color:#00605a
+}
+
+.wn {
+  background:#fff3da;
+  color:#80560a
+}
+
+.in {
+  background:#e4edfb;
+  color:#24508f
+}
+
+.rd {
+  background:#fde8e8;
+  color:#9c2424
+}
+
+.gy {
+  background:#eaf0f2;
+  color:#4a626e
+}
+
+label {
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:14px
+}
+
+input,
+select,
+textarea {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font:inherit;
+  font-weight:400;
+  color:var(--navy);
+  background:#fff
+}
+
+input[readonly] {
+  background:var(--bg);
+  color:var(--mut)
+}
+
+textarea {
+  min-height:96px;
+  resize:vertical
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:var(--teal);
+  outline:3px solid var(--tint)
+}
+
+input[type=checkbox],
+input[type=radio] {
+  display:inline-block;
+  width:auto;
+  margin:5px 8px 0 0
+}
+
+.f2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 16px
+}
+
+.hint {
+  display:block;
+  font-size:13px;
+  color:var(--mut);
+  font-weight:400;
+  margin-top:4px
+}
+
+.tabs {
+  display:flex;
+  gap:4px;
+  border-bottom:1px solid var(--bd);
+  margin-bottom:16px;
+  flex-wrap:wrap
+}
+
+.tabs a,
+.tabs span {
+  padding:10px 16px;
+  color:var(--mut);
+  border-bottom:3px solid transparent;
+  font-size:15px;
+  font-weight:600
+}
+
+.tabs .on {
+  color:var(--teal);
+  border-color:var(--teal)
+}
+
+.tabs a:hover {
+  text-decoration:none;
+  color:var(--teal)
+}
+
+.tabs i {
+  font-style:normal;
+  background:var(--bg);
+  border-radius:99px;
+  padding:0 8px;
+  font-size:13px;
+  margin-left:6px
+}
+
+.bar {
+  display:flex;
+  gap:12px;
+  align-items:flex-end;
+  margin-bottom:16px
+}
+
+.bar label {
+  margin:0;
+  flex:1
+}
+
+.bar .btn {
+  height:46px
+}
+
+.chips {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px
+}
+
+.chip {
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--mut);
+  background:#fff
+}
+
+.chip.on {
+  background:var(--teal);
+  border-color:var(--teal);
+  color:#fff
+}
+
+.pager {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  color:var(--mut);
+  font-size:14px
+}
+
+.pager .chips {
+  margin:0
+}
+
+.alert {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 18px;
+  border-radius:10px;
+  margin-bottom:20px;
+  background:#fff3da;
+  color:#6b4708
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(20,47,59,.55);
+  place-items:center;
+  z-index:9
+}
+
+.modal:target {
+  display:grid
+}
+
+.modal .box {
+  background:#fff;
+  border-radius:12px;
+  padding:24px;
+  width:460px
+}
+
+.modal h2 {
+  margin:0 0 12px
+}
+
+ul.feed {
+  list-style:none;
+  margin:0;
+  padding:0
+}
+
+ul.feed li {
+  padding:12px 0;
+  border-bottom:1px solid var(--bd)
+}
+
+ul.feed li:last-child {
+  border:0
+}
+
+.mut {
+  color:var(--mut)
+}
+
+@media print {
+  .side,
+  .top,
+  .tabs {
+    display:none
+  }
+
+  .main {
+    margin:0
+  }
+
+  .card {
+    border:0
+  }
+
+  body {
+    background:#fff
+  }
+}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  filter:none
+}
+
+/* ============================================================
+   SMALL FIXES (the design is unchanged)
+   ============================================================ */
+
+/* Same two columns as before, but the left box is as wide as its table needs and the right box
+   gets the rest. Nothing is cut off any more (Doctors and Lab staff pages). */
+
+.fit {
+  grid-template-columns:max-content 1fr
+}
+
+/* Long text such as an email is cut with "..." (title="" shows the full text on hover) */
+
+.cut {
+  display:block;
+  max-width:240px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+
+/* Doctor and lab staff names stay on one line */
+
+.names td:nth-child(2) {
+  white-space:nowrap
+}
+
+/* Today and Availability pages: on laptop screens the two boxes need more room than there is,
+   so they sit one under the other. On big screens (1500px and wider) they stay side by side as before. */
+
+@media (max-width: 1500px) {
+  .stack {
+    grid-template-columns:1fr
+  }
+}
+
+/* ============================================================
+   FEATURES FROM THE PROBLEM LIST
+   ============================================================ */
+
+/* Offline bar (offline.js shows it only when the internet is lost) */
+
+.offline {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:#b42323;
+  color:#fff;
+  text-align:center;
+  padding:8px;
+  font-weight:600
+}
+
+/* Bulk action bar above a table */
+
+.bulk {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  color:var(--mut);
+  font-size:14px
+}
+
+td input[type=checkbox],
+th input[type=checkbox] {
+  margin:0
+}
+
+/* Printing: hide buttons and menus, show only the document */
+
+@media print {
+  .btn,
+  .acts,
+  .bar,
+  .bulk,
+  .pager,
+  .alert,
+  .offline {
+    display:none
+  }
+
+  body {
+    color:#000
+  }
+
+  .wrap {
+    max-width:none;
+    padding:0
+  }
+
+  tr {
+    page-break-inside:avoid
+  }
+
+  a {
+    color:#000;
+    text-decoration:none
+  }
+}
+
+/* ============================================================
+   SECOND REVIEW (the design is the same, these make it work with real forms)
+   ============================================================ */
+
+/* Pop-ups: click the dark area to close, and the box stays above it */
+
+.modal-close {
+  position:absolute;
+  inset:0
+}
+
+.modal .box {
+  position:relative;
+  max-width:92vw
+}
+
+/* Small forms that only hold one button (Resend, Acknowledge ...) */
+
+.inline-form,
+.logout-form {
+  display:inline;
+  margin:0
+}
+
+.logout-form {
+  display:block
+}
+
+/* Sign out is a button now (a link must not change data), it looks like the other menu items */
+
+.side nav button {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:11px 12px;
+  border:0;
+  border-radius:8px;
+  background:none;
+  color:#cfe0e3;
+  font:inherit;
+  font-size:15px;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  margin-bottom:2px
+}
+
+.side nav button:hover {
+  background:var(--navy2);
+  color:#fff
+}
+
+/* Selects inside tables keep a readable width (the Sex column) */
+
+td select {
+  min-width:92px
+}
+
+/* A card that is a <form> must look like the other cards */
+
+form.card {
+  display:block
+}
+
+/* Small screens: the menu goes to the top and the columns sit under each other */
+
+@media (max-width: 900px) {
+  .side {
+    position:static;
+    width:auto;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 12px;
+    padding:12px
+  }
+
+  .side nav,
+  .foot nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px
+  }
+
+  .side nav a,
+  .side nav button {
+    width:auto;
+    padding:8px 10px
+  }
+
+  .foot {
+    margin-top:0;
+    border-top:0;
+    padding-top:0
+  }
+
+  .main {
+    margin-left:0
+  }
+
+  .wrap {
+    padding:20px 16px 40px
+  }
+
+  .top {
+    padding:0 16px
+  }
+
+  .g2,
+  .g21,
+  .g4,
+  .fit,
+  .f2,
+  .stack {
+    grid-template-columns:1fr
+  }
+
+  .card {
+    overflow-x:auto
+  }
+
+  .bar {
+    flex-wrap:wrap
+  }
+}
+
+@media print {
+  .modal-close {
+    display:none
+  }
+}
+
+/* ============================================================
+   PATIENT REVIEW FIXES (found by using every patient page)
+   ============================================================ */
+
+/* Text boxes, dates and drop-downs all have the same height, so they line up in every row
+   (before, a select was 4px shorter than a text box). Boxes inside tables keep their small size. */
+
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+select {
+  height:46px;
+  line-height:1.4
+}
+
+td input:not([type=checkbox]):not([type=radio]),
+td select {
+  height:auto
+}
+
+/* Small heading inside a card */
+
+.card h3 {
+  font-size:16px;
+  margin:0 0 12px
+}
+
+/* Chips can show a number (Unread 2) */
+
+.chip i {
+  font-style:normal;
+  background:var(--bg);
+  color:var(--navy);
+  border-radius:99px;
+  padding:0 7px;
+  font-size:12px;
+  margin-left:4px
+}
+
+.chip.on i {
+  background:rgba(255,255,255,.28);
+  color:#fff
+}

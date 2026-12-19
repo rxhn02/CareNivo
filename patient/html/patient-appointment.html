@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Appointment details · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a aria-current="page" class="on" href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Appointment details</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Appointment details</h1>
+        <p class="sub">Sunday 1 November 2026 at 10:30</p>
+        <section class="card">
+          <h2>Visit</h2>
+          <p><b>Doctor</b><br><span class="mut">Dr. Nusrat Jahan, MBBS, FCPS</span></p>
+          <p><b>Chamber</b><br><span class="mut">CareNivo Clinic, Room 204</span></p>
+          <p><b>Reason</b><br><span class="mut">Follow-up</span></p>
+          <p><b>Payment</b><br><span class="mut">Due at the clinic: 500 BDT</span></p>
+          <p><b>Status</b><br><span class="badge in">Scheduled</span></p>
+          <div class="acts">
+            <a class="btn o" href="patient-reschedule.html">Reschedule</a>
+            <a class="btn d" href="#cancel">Cancel appointment</a>
+            <a class="btn o" href="patient-appointments.html">Back to appointments</a>
+          </div>
+        </section>
+        <!-- PHP later: show the two cards below only when the appointment is today and the patient has checked in -->
+        <section class="card queue" data-queue="nusrat" data-queue-mine="7" data-queue-avg="15">
+          <h2>Live queue <span class="badge ok">Live</span></h2>
+          <div class="q-grid">
+            <div class="q-box">
+              <small>Now serving</small><b data-q="now">4</b>
+            </div>
+            <div class="q-box mine">
+              <small>Your serial</small><b>7</b>
+            </div>
+            <div class="q-box">
+              <small>Patients before you</small><b data-q="ahead">2</b>
+            </div>
+          </div>
+          <p aria-live="polite" class="q-status" data-q="status">2 patients are before you.</p>
+          <p class="hint" data-q="waitline">Estimated wait: about <b data-q="wait">45</b> minutes. This is a guess. A long visit can make it longer.</p>
+          <p class="hint">The numbers update by themselves. Last update: <span data-q="updated">just now</span>. Your serial number was given when you checked in at the desk.</p>
+        </section>
+        <section class="card">
+          <h2>SMS reminders</h2>
+          <p class="mut">Sent to 0171•••5678. <a href="patient-profile.html">Change reminder settings</a></p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Reminder</th>
+                <th scope="col">Sent at</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 day before</td>
+                <td>Sat 31 Oct 2026, 10:30</td>
+                <td><span class="badge ok">Sent</span></td>
+              </tr>
+              <tr>
+                <td>1 hour before</td>
+                <td>Sun 1 Nov 2026, 09:30</td>
+                <td><span class="badge ok">Sent</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="hint">The text names the doctor, the day, the time and the room. It never says why you are visiting.</p>
+          <p class="sms">CareNivo: Reminder. Appointment with Dr. Nusrat Jahan on Sun 1 Nov at 10:30, Room 204. To change it, sign in to CareNivo.</p>
+          <p class="sms">CareNivo: Your appointment with Dr. Nusrat Jahan is at 10:30 today (in 1 hour), Room 204. Please arrive 10 minutes early.</p>
+        </section>
+        <div class="modal" id="cancel">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="cancel-title" aria-modal="true" class="box" role="dialog">
+            <form action="patient-appointments.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="appointment_id" type="hidden" value="1">
+              <h2 id="cancel-title">Cancel this appointment?</h2>
+              <p class="mut">Sun 1 Nov 2026 at 10:30 with Dr. Nusrat Jahan. It stays in your history as cancelled.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Keep appointment</a>
+                <button class="btn d" type="submit">Cancel appointment</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/queue.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

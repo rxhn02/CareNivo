@@ -1,0 +1,298 @@
+CareNivo form map
+Each line is a form. The field names are written so you can use them as MySQL column names
+and as $_POST['name'] (or $_GET['name'] for search forms) in PHP.
+Every POST form also sends csrf_token. Forms with a hidden id (patient_id, request_id ...) send it too.
+Buttons that share a form send name="action" with a different value (save_draft, release_report ...).
+
+admin-activity.html   [GET, action="same page"]
+    action_type                  select          
+    date_from                    date            
+    date_to                      date            
+    person_id                    select          
+    search                       text            
+
+admin-doctor.html   [POST, action="same page"]
+    reason                       textarea        
+
+admin-doctors.html   [POST, action="same page"]
+    chamber                      text            
+    email                        email           
+    fee_bdt                      number          
+    full_name                    text            
+    phone                        tel             
+    registration_number          text            
+    selected_ids[]               checkbox        
+    specialty                    select          
+
+admin-lab-staff.html   [POST, action="same page"]
+    reason                       textarea        
+
+admin-lab.html   [POST, action="same page"]
+    email                        email           
+    full_name                    text            
+    laboratory_id                select          
+    phone                        tel             
+    selected_ids[]               checkbox        
+
+admin-patient.html   [POST, action="same page"]
+    reason                       textarea        
+
+admin-patients.html   [GET, action="same page"]
+    search                       text            
+    status                       select          
+
+admin-patients.html   [POST, action="same page"]
+    selected_ids[]               checkbox        
+
+admin-settings.html   [POST, action="same page"]
+    access_days                  select          
+    cancel_hours                 select          
+    invite_hours                 select          
+    session_minutes              select          
+    slot_minutes                 select          
+    support_email                text            
+
+admin-tests.html   [POST, action="same page"]
+    critical_above_1             number          
+    critical_above_2             number          
+    critical_below_1             number          
+    critical_below_2             number          
+    normal_from_1                number          
+    normal_from_2                number          
+    normal_to_1                  number          
+    normal_to_2                  number          
+    parameter_1                  text            
+    parameter_2                  text            
+    sample                       select          
+    sex_1                        select          
+    sex_2                        select          
+    test_name                    text            
+    unit_1                       text            
+    unit_2                       text            
+
+doctor-availability.html   [POST, action="same page"]
+    day_off_from                 date            
+    day_off_to                   date            
+    friday_break                 text            
+    friday_from                  time            
+    friday_slot                  select          
+    friday_to                    time            
+    friday_working               checkbox        
+    monday_break                 text            
+    monday_from                  time            
+    monday_slot                  select          
+    monday_to                    time            
+    monday_working               checkbox        
+    reason                       text            
+    saturday_break               text            
+    saturday_from                time            
+    saturday_slot                select          
+    saturday_to                  time            
+    saturday_working             checkbox        
+    sunday_break                 text            
+    sunday_from                  time            
+    sunday_slot                  select          
+    sunday_to                    time            
+    sunday_working               checkbox        
+    thursday_break               text            
+    thursday_from                time            
+    thursday_slot                select          
+    thursday_to                  time            
+    thursday_working             checkbox        
+    tuesday_break                text            
+    tuesday_from                 time            
+    tuesday_slot                 select          
+    tuesday_to                   time            
+    tuesday_working              checkbox        
+    wednesday_break              text            
+    wednesday_from               time            
+    wednesday_slot               select          
+    wednesday_to                 time            
+    wednesday_working            checkbox        
+
+doctor-patient-prescription.html   [POST, action="same page"]
+    dose_1                       text            
+    dose_2                       text            
+    duration_1                   text            
+    duration_2                   text            
+    explanation                  textarea        
+    frequency_1                  text            
+    frequency_2                  text            
+    instructions                 textarea        
+    medicine_1                   text            
+    medicine_2                   text            
+    prescription_date            date            
+    reason                       select          
+    title                        text            
+
+doctor-patient-prescription.html   [POST, action="doctor-patient-history.html"]
+    override_confirmed           checkbox        
+
+doctor-patient-report.html   [POST, action="same page"]
+    notes                        textarea        
+    received_from                text            
+    report_date                  date            
+    report_title                 text            
+    report_type                  select          
+
+doctor-patient-schedule.html   [POST, action="doctor-today.html"]
+    appointment_date             radio           
+    appointment_time             radio           
+    reason                       textarea        
+    visit_type                   select          
+
+doctor-patient-test.html   [POST, action="same page"]
+    laboratory_id                select          
+    note                         textarea        
+    priority                     select          
+    test_id                      select          
+
+doctor-patient-visit.html   [POST, action="same page"]
+    outcome                      select          
+
+doctor-patient-visit.html   [POST, action="doctor-today.html"]
+    complaint                    textarea        
+    diagnosis                    text            
+    findings                     textarea        
+    follow_up                    select          
+    plan                         textarea        
+
+doctor-patients.html   [GET, action="same page"]
+    filter                       select          
+    search                       text            
+
+doctor-profile.html   [POST, action="same page"]
+    chamber                      text            
+    current_password             password        
+    email                        email           
+    fee_bdt                      number          
+    full_name                    text            
+    new_password                 password        
+    new_password_confirm         password        
+    phone                        tel             
+    qualification                text            
+    registration_number          text            
+    specialty                    select          
+
+forgot.html   [POST, action="reset.html"]
+    email                        email           
+
+invite-expired.html   [POST, action="invite-requested.html"]
+    email                        email           
+
+lab-profile.html   [POST, action="same page"]
+    current_password             password        
+    email                        email           
+    full_name                    text            
+    laboratory_id                text            
+    new_password                 password        
+    new_password_confirm         password        
+    phone                        tel             
+
+lab-reports.html   [GET, action="same page"]
+    search                       text            
+
+lab-request.html   [POST, action="same page"]
+    doctor_informed_id           select          
+    hemoglobin_result            text            
+    note                         textarea        
+    platelets_result             text            
+    reason                       textarea        
+    report_title                 text            
+    sample_id                    text            
+    taken_at                     datetime-local  
+    taken_by                     text            
+    time_informed                datetime-local  
+    wbc_result                   text            
+
+lab-request.html   [POST, action="lab-requests.html"]
+    reason                       select          
+
+lab-requests.html   [GET, action="same page"]
+    search                       text            
+
+login-error.html   [POST, action="patient-dashboard.html"]
+    email                        email           
+    password                     password        
+
+login-locked.html   [POST, action="forgot.html"]
+    email                        email           
+    password                     password        
+
+login.html   [POST, action="patient-dashboard.html"]
+    email                        email           
+    password                     password        
+
+patient-book.html   [POST, action="patient-appointments.html"]
+    agree_terms                  checkbox        required
+    appointment_date             radio           
+    appointment_time             radio           
+    doctor_id                    select          
+    reason                       textarea        
+
+patient-doctors.html   [GET, action="same page"]
+    search                       text            
+    specialty                    select          
+
+patient-profile.html   [POST, action="same page"]
+    address                      text            
+    allergen                     text            
+    blood_group                  select          
+    current_password             password        
+    date_of_birth                date            
+    email                        text            
+    emergency_contact            text            
+    emergency_phone              tel             
+    full_name                    text            
+    new_password                 password        
+    new_password_confirm         password        
+    phone                        tel             
+    reaction                     text            
+    severity                     select          
+
+patient-records.html   [GET, action="same page"]
+    doctor_id                    select          
+    search                       text            
+    year                         select          
+
+register.html   [POST, action="verify-email.html"]
+    address                      text            
+    agree_terms                  checkbox        required
+    date_of_birth                date            required
+    email                        email           required
+    full_name                    text            required
+    gender                       select          
+    national_id                  text            
+    password                     password        required
+    password_confirm             password        required
+    phone                        tel             required
+
+reset.html   [POST, action="login.html"]
+    new_password                 password        
+    new_password_confirm         password        
+
+set-password.html   [POST, action="login.html"]
+    email                        email           
+    new_password                 password        
+    password_confirm             password        
+
+patient-reschedule.html   [POST -> patient-appointments.html]
+    appointment_id               hidden
+    doctor_id                    hidden
+    appointment_date             radio
+    appointment_time             radio
+    reason                       textarea
+
+patient-notifications.html   [POST]  action=mark_all_read
+
+patient-profile.html   [POST]  allergy: action=mark_allergy_inactive + allergy_id; add allergy: allergen (required), reaction, severity
+
+NEW in the queue and SMS update
+register.html   [POST]  adds sms_reminders (checkbox, optional, NOT ticked by default)
+patient-profile.html   [POST]  reminder form: sms_reminders (checkbox), remind_1day (checkbox), remind_1hour (checkbox)
+patient-book.html   [POST]  no new field (a hint line only)
+admin-settings.html   [POST]  adds reminder_first_hours (48 | 24), reminder_second_hours (3 | 2 | 1), queue_avg_minutes (10 | 15 | 20 | 30)
+admin-messages.html   [GET]   search, status, reminder
+admin-messages.html   [POST]  action=retry + message_id
+doctor-today.html   [POST]  queue buttons: action=call_next, action=go_back (action=reset_demo is demo only)
+queue-screen.html   demo buttons only (same names as the doctor buttons), remove in the PHP stage

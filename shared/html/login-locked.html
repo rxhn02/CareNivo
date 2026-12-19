@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Welcome back · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../shared/css/public.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="auth">
+      <div class="aside">
+        <a class="brand" href="../../index.html" style="padding:0"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+        <h2>Your care records in one place</h2>
+        <p><b>Book visits</b>Find a doctor and choose a free time.</p>
+        <p><b>Keep your records</b>Prescriptions and lab reports, together.</p>
+        <p><b>You are in control</b>Remove a doctor access at any time.</p>
+      </div>
+      <div class="pane">
+        <div class="box1">
+          <form action="../../patient/html/patient-dashboard.html" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h1>Welcome back</h1>
+            <p class="sub">Sign in to your CareNivo account.</p>
+            <div class="alert bad lock">
+              <span><b>Too many wrong tries.</b> This account is locked for a short time. Try again in <b>9 minutes 45 seconds</b>, or reset your password now.</span>
+              <button class="btn s" formaction="forgot.html" formnovalidate="" name="action" type="submit" value="reset_password_now">Reset password now</button>
+            </div>
+            <label>Email<input autocomplete="username" maxlength="120" name="email" placeholder="you@example.com" required="" type="email"></label>
+            <label>Password<input autocomplete="current-password" name="password" placeholder="Enter your password" required="" type="password"></label>
+            <p class="tr"><a href="forgot.html">Forgot password?</a></p>
+            <button class="btn" name="action" type="submit" value="sign_in">Sign in</button>
+            <p class="alt">New patient? <a href="register.html">Create an account</a></p>
+            <p class="alt">Doctors and lab staff: your account is created by the administrator. Use the link in your invitation email.</p>
+            <p class="alt">Need help? <a href="help.html">Contact support</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../shared/js/public.js"></script>
+  </body>
+</html>

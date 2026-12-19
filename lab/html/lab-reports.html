@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Report history · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../lab/css/lab.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="lab-requests.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        LAB TECHNICIAN PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="lab-requests.html">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Requests
+        </a>
+        <a aria-current="page" class="on" href="lab-reports.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Report history
+        </a>
+        <a href="lab-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Report history</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              S
+            </div>
+            <div>
+              Sabbir Hossain<small>Lab technician</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Report history</h1>
+        <p class="sub">Released reports and their corrections.</p>
+        <section class="card">
+          <h2>Reports</h2>
+          <form class="bar" method="get">
+            <label>Search<input name="search" placeholder="Request ID or patient" type="text"></label>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <div class="chips">
+            <a aria-current="true" class="chip on" href="?filter=all">All</a>
+            <a class="chip" href="?filter=drafts">Drafts</a>
+            <a class="chip" href="?filter=released">Released</a>
+            <a class="chip" href="?filter=corrected">Corrected</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Request</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Report</th>
+                <th scope="col">Version</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LT-2039</td>
+                <td>Mahmud Hasan</td>
+                <td>Blood glucose report</td>
+                <td>v1</td>
+                <td><span class="badge ok">Released</span></td>
+                <td><a href="lab-request.html">Correct</a></td>
+              </tr>
+              <tr>
+                <td>LT-2037</td>
+                <td>Rahim Uddin</td>
+                <td>Lipid profile report</td>
+                <td>v2</td>
+                <td><span class="badge ok">Current</span> <span class="badge wn">Revised</span></td>
+                <td><a href="lab-request.html">Correct</a></td>
+              </tr>
+              <tr>
+                <td>LT-2037</td>
+                <td>Rahim Uddin</td>
+                <td>Lipid profile report</td>
+                <td>v1</td>
+                <td><span class="badge gy">Superseded</span></td>
+                <td><a href="lab-reports.html">View</a></td>
+              </tr>
+              <tr>
+                <td>LT-2041</td>
+                <td>Rahim Uddin</td>
+                <td>Blood count report</td>
+                <td>v1</td>
+                <td><span class="badge wn">Draft</span></td>
+                <td><a href="lab-request.html">Edit draft</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>Corrections</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Report</th>
+                <th scope="col">Changed by</th>
+                <th scope="col">Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>15 Oct 2026</td>
+                <td>LT-2037 v2</td>
+                <td>Sabbir Hossain</td>
+                <td>Corrected unit of measurement (mmol/L to mg/dL)</td>
+              </tr>
+              <tr>
+                <td>13 Oct 2026</td>
+                <td>LT-2037 v1</td>
+                <td>Sabbir Hossain</td>
+                <td>First release (kept in history)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="hint">The doctor and the patient are told when a released report is corrected.</p>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../lab/js/lab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Test requests · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../lab/css/lab.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="lab-requests.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        LAB TECHNICIAN PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a aria-current="page" class="on" href="lab-requests.html">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Requests
+        </a>
+        <a href="lab-reports.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Report history
+        </a>
+        <a href="lab-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Test requests</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              S
+            </div>
+            <div>
+              Sabbir Hossain<small>Lab technician</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Test requests</h1>
+        <p class="sub">Urgent requests are listed first.</p>
+        <div class="grid g3">
+          <div class="card stat">
+            <b>1</b><span>Waiting to start</span>
+          </div>
+          <div class="card stat">
+            <b>1</b><span>In progress</span>
+          </div>
+          <div class="card stat">
+            <b>2</b><span>Completed</span>
+          </div>
+        </div>
+        <section class="card">
+          <h2>Requests</h2>
+          <div class="tabs">
+            <a aria-current="true" class="on" href="?status=all">All<i>4</i></a>
+            <a class="" href="?status=requested">Requested<i>1</i></a>
+            <a class="" href="?status=processing">Processing<i>1</i></a>
+            <a class="" href="?status=completed">Completed<i>2</i></a>
+          </div>
+          <form class="bar" method="get">
+            <label>Search<input name="search" placeholder="Request ID or patient" type="text"></label>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Request</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Test</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Requested by</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LT-2042</td>
+                <td>Sadia Islam</td>
+                <td>Urine routine</td>
+                <td><span class="badge rd">Urgent</span></td>
+                <td>Dr. Nusrat Jahan</td>
+                <td><span class="badge in">Requested</span></td>
+                <td><a class="btn s" href="lab-request.html">Open</a></td>
+              </tr>
+              <tr>
+                <td>LT-2041</td>
+                <td>Rahim Uddin</td>
+                <td>Blood count</td>
+                <td><span class="badge gy">Routine</span></td>
+                <td>Dr. Nusrat Jahan</td>
+                <td><span class="badge wn">Processing</span> <span class="badge wn">Draft in progress</span></td>
+                <td><a class="btn s" href="lab-request.html">Open</a></td>
+              </tr>
+              <tr>
+                <td>LT-2039</td>
+                <td>Mahmud Hasan</td>
+                <td>Blood glucose</td>
+                <td><span class="badge rd">Urgent</span></td>
+                <td>Dr. Nusrat Jahan</td>
+                <td><span class="badge ok">Completed</span></td>
+                <td><a href="lab-reports.html">View</a></td>
+              </tr>
+              <tr>
+                <td>LT-2037</td>
+                <td>Rahim Uddin</td>
+                <td>Lipid profile</td>
+                <td><span class="badge gy">Routine</span></td>
+                <td>Dr. Nusrat Jahan</td>
+                <td><span class="badge ok">Completed</span></td>
+                <td><a href="lab-reports.html">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../lab/js/lab.js"></script>
+  </body>
+</html>

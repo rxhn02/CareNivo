@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Patient: Rahim Uddin · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a aria-current="page" class="on" href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1"><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Patient: Rahim Uddin</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Patient: Rahim Uddin</h1>
+        <p class="sub">Write a prescription for this patient.</p>
+        <div class="pt">
+          <div>
+            <small>Patient</small><b>Rahim Uddin</b>
+          </div>
+          <div>
+            <small>Health card</small><b>CN-4821-7390</b>
+          </div>
+          <div>
+            <small>Age and sex</small><b>28, Male</b>
+          </div>
+          <div>
+            <small>Allergies</small><b>Penicillin (severe)</b>
+          </div>
+          <span class="badge ok">Access: visit on 1 Nov 2026</span>
+        </div>
+        <div class="tabs">
+          <a href="doctor-patient-history.html">History</a>
+          <a href="doctor-patient-visit.html">Visit note</a>
+          <a class="on" href="doctor-patient-prescription.html">Prescription</a>
+          <a href="doctor-patient-test.html">Test request</a>
+          <a href="doctor-patient-report.html">Outside report</a>
+          <a href="doctor-patient-schedule.html">Schedule follow-up</a>
+        </div>
+        <div class="alert bad">
+          <span><b>Allergy check failed:</b> Amoxicillin is a penicillin-type medicine and this patient has a severe penicillin allergy. It cannot be saved unless you give a reason.</span>
+        </div>
+        <form class="card" method="post">
+          <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+          <h2>Prescription</h2>
+          <div class="f2">
+            <label>Title<input name="title" type="text" value="Follow-up prescription"></label>
+            <label>Date<input name="prescription_date" readonly="" type="date" value="2026-11-01"></label>
+          </div>
+          <datalist id="meds">
+            <option value="Paracetamol 500 mg"></option>
+            <option value="Omeprazole 20 mg"></option>
+            <option value="Cetirizine 10 mg"></option>
+            <option value="Amoxicillin 500 mg"></option>
+          </datalist>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Medicine</th>
+                <th scope="col">Dose</th>
+                <th scope="col">Frequency</th>
+                <th scope="col">Duration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input aria-label="Medicine" list="meds" name="medicine_1" type="text" value="Paracetamol 500 mg"></td>
+                <td><input aria-label="Dose" name="dose_1" type="text" value="1 tablet"></td>
+                <td><input aria-label="Frequency" name="frequency_1" type="text" value="Twice daily"></td>
+                <td><input aria-label="Duration" name="duration_1" type="text" value="5 days"></td>
+              </tr>
+              <tr>
+                <td><input aria-label="Medicine" list="meds" name="medicine_2" type="text" value="Amoxicillin 500 mg"></td>
+                <td><input aria-label="Dose" name="dose_2" type="text" value="1 capsule"></td>
+                <td><input aria-label="Frequency" name="frequency_2" type="text" value="Three times daily"></td>
+                <td><input aria-label="Duration" name="duration_2" type="text" value="5 days"></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><button class="btn o s" type="submit">Add medicine</button></p>
+          <label>Instructions<textarea maxlength="1000" name="instructions"></textarea></label>
+        </form>
+        <form class="card" method="post">
+          <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+          <h2>Override the allergy check</h2>
+          <p>Only use this if you are sure. Your reason is saved in the audit log and the patient record.</p>
+          <label>
+            Reason
+            <select name="reason">
+              <option value="">Select a reason</option>
+              <option>Allergy record is wrong</option>
+              <option>Patient took it before without a reaction (documented)</option>
+              <option>Specialist advice</option>
+            </select>
+          </label>
+          <label>Explain your decision<textarea maxlength="1000" name="explanation"></textarea></label>
+          <div class="acts">
+            <button class="btn" disabled="" type="submit">Save prescription</button>
+            <a class="btn d" href="#confirm-override">Save with override</a>
+          </div>
+        </form>
+        <div class="modal" id="confirm-override">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="confirm-override-title" aria-modal="true" class="box" role="dialog">
+            <form action="doctor-patient-history.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+              <h2 id="confirm-override-title">Confirm allergy override</h2>
+              <p class="mut">Rahim Uddin has a <b>severe penicillin allergy</b>. Amoxicillin is a penicillin-type medicine. Your reason is saved in the audit log and the patient record.</p>
+              <input class="gate" id="ack" name="override_confirmed" type="checkbox">
+              <label class="inl" for="ack">I have read the warning and I accept the allergy risk.</label>
+              <div class="acts">
+                <a class="btn o" href="#close">Go back</a>
+                <button class="btn d" type="submit">Confirm and save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+CareNivo: rules the SERVER must enforce (for the PHP stage)
+
+The HTML pages only show the design. These rules cannot be done in HTML.
+Each rule has a test. A rule is finished only when its test passes.
+
+1. One place for settings
+   Keep slot length, cancel window, access days, session timeout and
+   invitation time in one database table (settings). Every page and every
+   check reads from it. Default values: 15 min, 2 hours, 90 days, 15 min, 48 hours.
+   Test: change "access days" in Settings, then book a new visit. The new access date uses the new number.
+   Old bookings keep the number they showed (see rule 19).
+
+2. Data that belongs together
+   lab_requests: id, patient_id, doctor_id, test_id, status
+   lab_reports : id, request_id, version, status   (patient comes from the request)
+   Never take patient_id from the browser. Find it from the request.
+   Test: a patient opens another patient's report. Result: access denied.
+
+3. Role and ownership check on every page
+   Check the role AND that the record belongs to the person (or the doctor has a booked visit).
+   Test: a patient changes the id in the address bar. Result: 403 page.
+   Test: an admin tries to open a visit note. Result: 403 page.
+
+4. Booking
+   Slots come from the doctor's weekly hours, minus breaks, days off and booked times.
+   Check again on the server when saving, inside a database transaction.
+   Test: book 16:00 for a doctor who ends at 13:00. Result: rejected.
+   Test: two patients book the same slot. Result: only one succeeds.
+
+5. Cancel and reschedule
+   Allowed only until (appointment time minus the cancel window from settings).
+   Test: cancel 1 hour before when the window is 2 hours. Result: rejected.
+
+6. Doctor access to a patient
+   Starts when the patient books. Ends 90 days (from settings) after the last visit,
+   or immediately when the patient clicks Remove access.
+   Save the patient's consent (who, when, which wording) when they book.
+   Log every time a doctor opens a record.
+
+7. Allergy check before saving a prescription
+   Compare each medicine with the patient's allergy list on the server.
+   If it conflicts: refuse, unless the doctor gives a reason. Save the reason in the audit log.
+   Test: save Amoxicillin for a patient with a Penicillin allergy. Result: refused without a reason.
+
+8. Lab report steps (server decides, not the button)
+   Requested > Sample taken > Processing > Verified (second technician) > Released.
+   Release is refused if results are missing or nobody verified.
+   After release the report is locked. A correction makes a new version and tells
+   the doctor and the patient. Old versions stay.
+   Test: release a report that is still Processing. Result: refused.
+
+9. Login safety
+   After 5 wrong tries, lock the account for 10 minutes. The SERVER stores locked_until.
+   The page may show a countdown, but the server refuses the login until then.
+   Invitation and reset links: random, stored hashed, single use, expiry from settings.
+   "Request a new invitation" must always show the same message and be rate limited.
+
+10. Files
+   Check the real file type and size. Store outside the public folder with a random name.
+   Open files only through a PHP page that checks permission.
+
+11. Drafts
+   Save lab results and visit notes automatically. After the session expires and the
+   user signs in again, the draft is still there.
+
+12. Logs
+   admin_activity and record_access logs are insert-only. Nobody can edit or delete them.
+
+Placeholders to replace before any real use:
+   support@carenivo.test, 01700-000000, the terms and privacy text (needs legal review).
+
+11. Emergency release (lab)
+   Only a head technician or an administrator may release without a second technician.
+   A reason is required. Save it in the activity log and tell the doctor.
+   Test: a normal technician sends the override request. Result: refused.
+
+12. Critical results
+   A critical result stays pinned at the top of the doctor's Today page until acknowledged.
+   Save who acknowledged it and when.
+
+13. Offline
+   The offline bar only warns the user. The server must still refuse incomplete or duplicate saves.
+
+------------------------------------------------------------------
+MORE RULES FROM THE SECOND REVIEW (13 to 26)
+------------------------------------------------------------------
+13. Every form sends a csrf_token. PHP makes a random token at sign-in, keeps it in $_SESSION,
+    and refuses a POST when the token is missing or different.
+    Test: send a POST without the token. Result: refused.
+
+14. Sign out is a POST (it is a button now). Never change data with a link (GET).
+
+15. The second check must be done by another technician. The technician who typed the results
+    cannot check them. The second technician opens the request
+    in their own login and presses "I checked this report". Save who and when.
+    Test: the same user tries to check their own report. Result: refused.
+
+16. Critical results: Release stays locked until the call log is saved (doctor and time).
+    The server writes the time. The technician does not type it.
+
+17. A doctor can be booked only when the account is Active, the registration number is verified,
+    and weekly hours exist. A doctor with "Invitation pending" is not in Find a doctor.
+    Test: open the booking page of a pending doctor. Result: not found.
+
+18. Booking window: not in the past, not inside the cancel window, and not after 30 days.
+    Slots that are taken show as crossed out. A UNIQUE key on (doctor_id, appointment_date, appointment_time)
+    in MySQL is the last guard against two patients booking the same time.
+
+19. Consent wording stores the number of days that was shown (a column such as access_days_at_consent).
+    If the administrator changes "access days" later, old consents keep their own number.
+    Only new bookings use the new number. (This replaces the test in rule 1.)
+
+20. Days off: before saving, count the booked appointments in that range.
+    Show the number to the doctor. Those appointments become "Needs reschedule" and the patients are told.
+
+21. Allergy check works on a list of allergens and medicines, not free text.
+    Use an allergens table and a medicines table with a group column (penicillin, sulfa ...),
+    so "Amoxicillin" and a brand name both match "Penicillin". The patient picks the allergen from a list.
+
+22. A saved prescription is locked. A change is a new version with a reason, like lab reports.
+
+23. Reference ranges can depend on sex and age. test_parameters has a sex column (all, male, female).
+    Pick the row that matches the patient. Hemoglobin for a man and a woman are not the same.
+
+24. Wrong password message is the same for unknown emails. The locked message is also the same,
+    so nobody can find out which emails have accounts. Count tries by email and by IP address.
+
+25. Another person's record gives 404 (not 403), so the page does not confirm the record exists.
+    Use 403 only for pages the role can never open.
+
+26. Time zone: save times as UTC (or as one fixed zone) and show Asia/Dhaka everywhere.
+    The administrator does not see clinical details: no test names or "critical" on admin pages.
+
+27. Serial numbers. A serial is given at check-in, one counter per doctor per day. Give it inside one database
+    transaction (SELECT MAX(serial_no) ... FOR UPDATE) and add UNIQUE(doctor_id, queue_date, serial_no).
+    Test: two check-ins at the same moment get two different serials.
+
+28. Who may move the queue. Only the doctor of that queue (and the front desk role, if you add one) can press
+    "Call next". Check the session role and the doctor id on the server.
+    Test: a patient who sends call_next by hand gets 403 and the queue does not move.
+
+29. No names outside the doctor page. The patient pages and the waiting-room screen get only: now serving,
+    the patient's own serial, and how many are before. A patient never receives another patient's serial owner.
+    Test: open the JSON the page asks for; there is no name field.
+
+30. Live update. The page asks the server every 5 seconds (fetch). If the answer fails, show "Connection lost,
+    trying again" and stop showing the old number as live. The waiting time is (people ahead + 1) x the average
+    minutes from Settings, and is always written as an estimate.
+
+31. Reminders are made when a visit is booked or moved, from the two hours in Settings (default 24 and 1).
+    A cancelled visit cancels the pending reminders. A moved visit replaces them.
+    UNIQUE(appointment_id, reminder_type) so running the job twice never sends the same SMS twice.
+    Test: run the job twice, one SMS is sent.
+
+32. Opt-in is checked again at send time (not only at booking): sms_reminders is on, the reminder type is on,
+    the phone number is valid. A visit booked less than 24 hours ahead gets only the 1-hour reminder;
+    less than 1 hour ahead gets none. Test each case.
+
+33. The text of an SMS has only the doctor, the day, the time and the room. No reason for the visit, no
+    diagnosis. Use plain English letters so one message is 160 characters (Bangla letters make it 70).
+    Keep status, attempts and the provider's message id in sms_reminders; keep the SMS service key in
+    config/config.php, never in Git. Try a failed message up to 3 times. Times use Asia/Dhaka.
+    The administrator sees the phone number masked (0171***5678) and never the text.

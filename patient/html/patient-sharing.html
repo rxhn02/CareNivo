@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Who can see my records · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a aria-current="page" class="on" href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Who can see my records</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Who can see my records</h1>
+        <p class="sub">Doctors you have a visit with can see your records. You can remove access at any time.</p>
+        <section class="card">
+          <h2>Doctors with access</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Doctor</th>
+                <th scope="col">Reason</th>
+                <th scope="col">Access until</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dr. Nusrat Jahan</td>
+                <td>Visit on 1 Nov 2026</td>
+                <td>30 Jan 2027</td>
+                <td><a class="btn d s" href="#remove-1">Remove access</a></td>
+              </tr>
+              <tr>
+                <td>Dr. Farzana Akter</td>
+                <td>Visit on 8 Oct 2026</td>
+                <td>06 Jan 2027</td>
+                <td><a class="btn d s" href="#remove-2">Remove access</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="alert i">
+          <span>When you book a visit, that doctor can see your records until <span data-setting="access_days">90</span> days after your last visit. Knowing your health card number does not give anyone access.</span>
+        </div>
+        <section class="card">
+          <h2>Access history</h2>
+          <p>Every time a doctor opens your records, it is listed here.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Doctor</th>
+                <th scope="col">What was opened</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>28 Oct 2026, 10:32</td>
+                <td>Dr. Nusrat Jahan</td>
+                <td>Visit history</td>
+              </tr>
+              <tr>
+                <td>14 Oct 2026, 09:15</td>
+                <td>Dr. Nusrat Jahan</td>
+                <td>Lipid profile report</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="modal" id="remove-1">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="remove-1-title" aria-modal="true" class="box" role="dialog">
+            <form action="patient-sharing.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="access_id" type="hidden" value="1">
+              <h2 id="remove-1-title">Remove access for Dr. Nusrat Jahan?</h2>
+              <p class="mut">This takes effect immediately. Dr. Nusrat Jahan cannot open your records again unless you book another visit with them.</p>
+              <p class="mut">You still have a visit with Dr. Nusrat Jahan on Sun 1 Nov 2026 at 10:30. Removing access does not cancel it, but the doctor will not see your records during that visit.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Keep access</a>
+                <button class="btn d" type="submit">Remove access</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="modal" id="remove-2">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="remove-2-title" aria-modal="true" class="box" role="dialog">
+            <form action="patient-sharing.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="access_id" type="hidden" value="2">
+              <h2 id="remove-2-title">Remove access for Dr. Farzana Akter?</h2>
+              <p class="mut">This takes effect immediately. Dr. Farzana Akter cannot open your records again unless you book another visit with them.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Keep access</a>
+                <button class="btn d" type="submit">Remove access</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

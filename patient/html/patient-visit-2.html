@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Visit details · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a aria-current="page" class="on" href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Visit details</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Visit details</h1>
+        <p class="sub">Thursday 8 October 2026 at 09:00</p>
+        <section class="card">
+          <h2>Visit</h2>
+          <p><b>Doctor</b><br><span class="mut">Dr. Farzana Akter, MBBS, DDV</span></p>
+          <p><b>Chamber</b><br><span class="mut">CareNivo Clinic, Room 108</span></p>
+          <p><b>Reason</b><br><span class="mut">Consultation</span></p>
+          <p><b>Payment</b><br><span class="mut">Paid at the clinic: 600 BDT</span></p>
+          <p><b>Status</b><br><span class="badge ok">Completed</span></p>
+        </section>
+        <section class="card">
+          <h2>From this visit</h2>
+          <ul class="feed">
+            <li><span class="badge in">Prescription</span> <a href="patient-prescription-2.html">Consultation prescription</a></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="patient-book.html?doctor_id=4">Book a follow-up</a>
+            <a class="btn o" href="patient-appointments-completed.html">Back to appointments</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

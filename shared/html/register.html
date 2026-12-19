@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Create your account · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../shared/css/public.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="auth">
+      <div class="aside">
+        <a class="brand" href="../../index.html" style="padding:0"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+        <h2>Your care records in one place</h2>
+        <p><b>Book visits</b>Find a doctor and choose a free time.</p>
+        <p><b>Keep your records</b>Prescriptions and lab reports, together.</p>
+        <p><b>You are in control</b>Remove a doctor access at any time.</p>
+      </div>
+      <div class="pane">
+        <div class="box1 wide">
+          <form action="verify-email.html" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h1>Create your account</h1>
+            <p class="sub">For patients. Doctors and lab staff receive an invitation from the administrator.</p>
+            <p class="hint" style="margin:-8px 0 14px"><span class="req">*</span> required</p>
+            <div class="f2">
+              <label>Full name <span class="req">*</span><input autocomplete="name" maxlength="100" name="full_name" required="" type="text"></label>
+              <label>Email <span class="req">*</span><input autocomplete="email" maxlength="120" name="email" required="" type="email"></label>
+              <label>Phone <span class="req">*</span><input autocomplete="tel" name="phone" pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" required="" title="11 digits, starting with 01" type="tel"></label>
+              <label>Date of birth <span class="req">*</span><input autocomplete="bday" name="date_of_birth" required="" type="date"></label>
+              <label>
+                Gender
+                <select name="gender">
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>Address<input autocomplete="address-line1" maxlength="200" name="address" type="text"></label>
+              <label>National ID or birth certificate no.<input name="national_id" type="text"><span class="hint">Optional. Helps us avoid duplicate accounts.</span></label>
+              <label>Password <span class="req">*</span><input autocomplete="new-password" minlength="10" name="password" required="" type="password"><span class="hint">At least 10 characters, not a common password</span></label>
+              <label>Confirm password <span class="req">*</span><input autocomplete="new-password" minlength="10" name="password_confirm" required="" type="password"></label>
+            </div>
+            <label class="chk"><input name="agree_terms" required="" type="checkbox"><span>I agree to the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>.</span></label>
+          <label class="chk"><input name="sms_reminders" type="checkbox" value="1"><span>Send me SMS reminders about my appointments, 1 day and 1 hour before (optional). I can turn this off at any time in My profile.</span></label>
+            <button class="btn" type="submit">Create account</button>
+            <p class="alt">Already registered? <a href="login.html">Sign in</a></p>
+            <p class="alt">Need help? <a href="help.html">Contact support</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../shared/js/public.js"></script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Account: Rahim Uddin · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../admin/css/admin.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="admin-home.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        ADMINISTRATOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="admin-home.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a aria-current="page" class="on" href="admin-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Patients
+        </a>
+        <a href="admin-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Doctors
+        </a>
+        <a href="admin-lab.html">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>Lab staff
+        </a>
+        <a href="admin-tests.html">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Tests
+        </a>
+        <a href="admin-activity.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Activity log
+        </a>
+        <a href="admin-messages.html">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages
+        </a>
+        <a href="admin-settings.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Settings
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="account_id" type="hidden" value="1"><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Account: Rahim Uddin</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              A
+            </div>
+            <div>
+              Ayesha Rahman<small>Administrator</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Account: Rahim Uddin</h1>
+        <p class="sub">Support tools. You cannot see or set passwords.</p>
+        <div class="grid g2">
+          <section class="card">
+            <h2>Details</h2>
+            <p><b>Email</b><br><span class="mut">rahim.uddin@example.com</span></p>
+            <p><b>Role</b><br><span class="mut">Patient</span></p>
+            <p><b>Status</b><br><span class="mut">Active</span></p>
+          </section>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="account_id" type="hidden" value="1">
+            <h2>Support actions</h2>
+            <label>Reason (saved in the activity log)<textarea maxlength="1000" name="reason"></textarea></label>
+            <div class="acts">
+              <button class="btn o" name="action" type="submit" value="send_verification_email">Send verification email</button>
+              <button class="btn o" name="action" type="submit" value="send_password_reset_link">Send password reset link</button>
+              <button class="btn o" name="action" type="submit" value="unlock_account">Unlock account</button>
+              <a class="btn d" href="#suspend">Suspend account</a>
+            </div>
+          </form>
+        </div>
+        <section class="card">
+          <h2>History</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Administrator</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>05 Oct 2026</td>
+                <td>System</td>
+                <td>Account created</td>
+              </tr>
+              <tr>
+                <td>05 Oct 2026</td>
+                <td>Rahim Uddin</td>
+                <td>Email verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="modal" id="suspend">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="suspend-title" aria-modal="true" class="box" role="dialog">
+            <form method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="account_id" type="hidden" value="1">
+              <h2 id="suspend-title">Suspend this account?</h2>
+              <label>Reason<textarea maxlength="1000" name="reason"></textarea></label>
+              <p class="mut">The person cannot sign in. Future appointments are cancelled and the patients are told.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Cancel</a>
+                <button class="btn d" type="submit">Suspend</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../admin/js/admin.js"></script>
+  </body>
+</html>

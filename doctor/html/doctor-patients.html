@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>My patients · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a aria-current="page" class="on" href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / My patients</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>My patients</h1>
+        <p class="sub">Patients who booked a visit with you.</p>
+        <section class="card">
+          <h2>Patients</h2>
+          <form class="bar" method="get">
+            <label>Patient name<input name="search" placeholder="Search my patients" type="text"></label>
+            <label>
+              Show
+              <select name="filter">
+                <option value="">All patients</option>
+                <option>Upcoming visit</option>
+                <option>Visited in the last 30 days</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Patient</th>
+                <th scope="col">Age</th>
+                <th scope="col">Last visit</th>
+                <th scope="col">Next visit</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rahim Uddin</td>
+                <td>28</td>
+                <td>12 Oct 2026</td>
+                <td>1 Nov 2026</td>
+                <td><a class="btn s" href="doctor-patient-history.html">Open</a></td>
+              </tr>
+              <tr>
+                <td>Sadia Islam</td>
+                <td>35</td>
+                <td>Never</td>
+                <td>1 Nov 2026</td>
+                <td><a class="btn s" href="doctor-patient-history.html">Open</a></td>
+              </tr>
+              <tr>
+                <td>Mahmud Hasan</td>
+                <td>52</td>
+                <td>1 Nov 2026</td>
+                <td>None</td>
+                <td><a class="btn s" href="doctor-patient-history.html">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

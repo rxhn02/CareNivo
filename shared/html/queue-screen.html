@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Waiting room · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../shared/css/public.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="pubnav">
+      <a class="brand" href="../../index.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="links">
+        <a href="../../index.html">Home</a>
+        <a href="help.html">Help</a>
+      </div>
+    </header>
+    <main class="qs">
+      <div class="qs-head">
+        <h1>Waiting room</h1>
+        <div aria-hidden="true" class="qs-clock" data-q-clock></div>
+      </div>
+      <p class="sub">Please listen for your serial number. Names are never shown on this screen.</p>
+      <div class="qs-grid">
+      <section aria-labelledby="qs-nusrat" class="qs-card" data-queue="nusrat">
+        <h2 id="qs-nusrat">Dr. Nusrat Jahan</h2>
+        <p class="mut">General medicine · Room 204</p>
+        <small>Now serving</small>
+        <div class="qs-no" data-q="now">4</div>
+        <p class="qs-next">Next: <span data-q="next">5 · 6 · 7</span></p>
+      </section>
+      <section aria-labelledby="qs-tanvir" class="qs-card" data-queue="tanvir">
+        <h2 id="qs-tanvir">Dr. Tanvir Hasan</h2>
+        <p class="mut">Cardiology · Room 302</p>
+        <small>Now serving</small>
+        <div class="qs-no" data-q="now">11</div>
+        <p class="qs-next">Next: <span data-q="next">12 · 13 · 14</span></p>
+      </section>
+      <section aria-labelledby="qs-farzana" class="qs-card" data-queue="farzana">
+        <h2 id="qs-farzana">Dr. Farzana Akter</h2>
+        <p class="mut">Dermatology · Room 108</p>
+        <small>Now serving</small>
+        <div class="qs-no" data-q="now">2</div>
+        <p class="qs-next">Next: <span data-q="next">3 · 4 · 5</span></p>
+      </section>
+      </div>
+      <section class="qs-demo" data-queue="nusrat">
+        <h2>Demo controls</h2>
+        <p class="hint">For the live show only. Press the button and watch the number change here and on the patient page in another tab. Remove this box in the PHP stage; the real button is on the doctor Today page.</p>
+        <div class="acts">
+          <form class="inline-form" data-q-form="next" method="post">
+            <input name="csrf_token" type="hidden" value=""><button class="btn" name="action" type="submit" value="call_next">Call next (Dr. Nusrat)</button>
+          </form>
+          <form class="inline-form" data-q-form="prev" method="post">
+            <input name="csrf_token" type="hidden" value=""><button class="btn o" name="action" type="submit" value="go_back">Go back one</button>
+          </form>
+          <form class="inline-form" data-q-form="reset" method="post">
+            <input name="csrf_token" type="hidden" value=""><button class="btn o" name="action" type="submit" value="reset_demo">Reset</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="pubfoot">
+      CareNivo · support@carenivo.test · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>
+    </footer>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/queue.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../shared/js/public.js"></script>
+  </body>
+</html>

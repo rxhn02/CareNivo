@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Patient: Rahim Uddin · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a aria-current="page" class="on" href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1"><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Patient: Rahim Uddin</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Patient: Rahim Uddin</h1>
+        <p class="sub">Book a follow-up visit.</p>
+        <div class="pt">
+          <div>
+            <small>Patient</small><b>Rahim Uddin</b>
+          </div>
+          <div>
+            <small>Health card</small><b>CN-4821-7390</b>
+          </div>
+          <div>
+            <small>Age and sex</small><b>28, Male</b>
+          </div>
+          <div>
+            <small>Allergies</small><b>Penicillin (severe)</b>
+          </div>
+          <span class="badge ok">Access: visit on 1 Nov 2026</span>
+        </div>
+        <div class="tabs">
+          <a href="doctor-patient-history.html">History</a>
+          <a href="doctor-patient-visit.html">Visit note</a>
+          <a href="doctor-patient-prescription.html">Prescription</a>
+          <a href="doctor-patient-test.html">Test request</a>
+          <a href="doctor-patient-report.html">Outside report</a>
+          <a class="on" href="doctor-patient-schedule.html">Schedule follow-up</a>
+        </div>
+        <div class="grid g21">
+          <form action="doctor-today.html" class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+            <h2>Follow-up</h2>
+            <label>
+              Visit type
+              <select name="visit_type">
+                <option>Follow-up consultation</option>
+                <option>New consultation</option>
+              </select>
+            </label>
+            <p class="label" id="appointment_date-label">Day</p>
+            <div aria-labelledby="appointment_date-label" class="days" role="radiogroup">
+              <label><input checked="" name="appointment_date" type="radio" value="sun_1_nov"><span>Sun 1 Nov</span></label>
+              <label><input name="appointment_date" type="radio" value="mon_2_nov"><span>Mon 2 Nov</span></label>
+              <label><input name="appointment_date" type="radio" value="tue_3_nov"><span>Tue 3 Nov</span></label>
+              <label><input name="appointment_date" type="radio" value="wed_4_nov"><span>Wed 4 Nov</span></label>
+              <label><input name="appointment_date" type="radio" value="thu_5_nov"><span>Thu 5 Nov</span></label>
+            </div>
+            <p class="label" id="appointment_time-label">Time (<span data-setting="slot_minutes">15</span>-minute slots, 09:00 to 13:00)</p>
+            <div aria-labelledby="appointment_time-label" class="slots" role="radiogroup">
+              <label><input disabled="" name="appointment_time" type="radio" value="09:00"><span class="off">09:00</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="09:15"><span class="off">09:15</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="09:30"><span class="off">09:30</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="09:45"><span class="off">09:45</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="10:00"><span class="off">10:00</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="10:15"><span class="off">10:15</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="10:30"><span class="off">10:30</span></label>
+              <label><input name="appointment_time" type="radio" value="10:45"><span>10:45</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="11:00"><span class="off">11:00</span></label>
+              <label><input checked="" name="appointment_time" type="radio" value="11:15"><span>11:15</span></label>
+              <label><input name="appointment_time" type="radio" value="11:30"><span>11:30</span></label>
+              <label><input name="appointment_time" type="radio" value="11:45"><span>11:45</span></label>
+              <label><input name="appointment_time" type="radio" value="12:00"><span>12:00</span></label>
+              <label><input name="appointment_time" type="radio" value="12:15"><span>12:15</span></label>
+              <label><input name="appointment_time" type="radio" value="12:30"><span>12:30</span></label>
+              <label><input name="appointment_time" type="radio" value="12:45"><span>12:45</span></label>
+            </div>
+            <p class="hint">Crossed-out times are already booked or have passed.</p>
+            <label>Reason<textarea maxlength="1000" name="reason">Follow-up</textarea></label>
+            <button class="btn" type="submit">Schedule appointment</button>
+          </form>
+          <section class="card">
+            <h2>Summary</h2>
+            <p><b>Patient</b><br><span class="mut">Rahim Uddin</span></p>
+            <p><b>Slot</b><br><span class="mut">Sun 1 Nov, 11:15</span></p>
+            <p class="hint">Only free times inside your working hours are shown. The slot is checked again before it is saved.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

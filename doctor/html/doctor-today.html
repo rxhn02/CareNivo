@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Today · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a aria-current="page" class="on" href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Today</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Today</h1>
+        <p class="sub">Sunday 1 November 2026 · Welcome, Dr. Nusrat Jahan.</p>
+        <div class="alert bad pin">
+          <span><b>Critical result waiting:</b> Mahmud Hasan · Blood glucose (LT-2039). Please acknowledge it.</span>
+          <form class="inline-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button class="btn s" name="action" type="submit" value="acknowledge">Acknowledge</button><input name="id" type="hidden" value="1">
+          </form>
+        </div>
+        <!-- PHP later: show this box only when the doctor has no weekly hours yet
+        <div class="alert">
+          <span><b>Set your weekly hours</b> so patients can book you.</span><a class="btn " href="doctor-availability.html">Open availability</a>
+        </div>
+        -->
+        <section class="card queue" data-queue="nusrat" data-queue-avg="15">
+          <h2>Live queue <span class="badge ok">Live</span></h2>
+          <div class="q-board">
+            <div class="q-big">
+              <small>Now serving</small><b data-q="now">4</b>
+            </div>
+            <dl class="q-facts">
+              <div><dt>Waiting</dt><dd data-q="waiting">4</dd></div>
+              <div><dt>Serials given today</dt><dd data-q="total">8</dd></div>
+              <div><dt>Next</dt><dd data-q="next">5 · 6 · 7</dd></div>
+            </dl>
+            <div class="acts">
+              <form class="inline-form" data-q-form="next" method="post">
+                <input name="csrf_token" type="hidden" value=""><button class="btn" name="action" type="submit" value="call_next">Call next patient</button>
+              </form>
+              <form class="inline-form" data-q-form="prev" method="post">
+                <input name="csrf_token" type="hidden" value=""><button class="btn o" name="action" type="submit" value="go_back">Go back one</button>
+              </form>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Serial</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Type</th>
+                <th scope="col">State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="q-row q-done" data-q-row="1">
+                <td>1</td>
+                <td>Nasima Begum</td>
+                <td>Walk-in</td>
+                <td><span class="badge ok" data-q-state>Completed</span></td>
+              </tr>
+              <tr class="q-row q-done" data-q-row="2">
+                <td>2</td>
+                <td>Jamal Hossain</td>
+                <td>Walk-in</td>
+                <td><span class="badge ok" data-q-state>Completed</span></td>
+              </tr>
+              <tr class="q-row q-done" data-q-row="3">
+                <td>3</td>
+                <td>Mahmud Hasan</td>
+                <td>Appointment 09:00</td>
+                <td><span class="badge ok" data-q-state>Completed</span></td>
+              </tr>
+              <tr class="q-row q-now" data-q-row="4">
+                <td>4</td>
+                <td>Farhana Yasmin</td>
+                <td>Walk-in</td>
+                <td><span class="badge in" data-q-state>In consultation</span></td>
+              </tr>
+              <tr class="q-row" data-q-row="5">
+                <td>5</td>
+                <td>Shamim Reza</td>
+                <td>Walk-in</td>
+                <td><span class="badge wn" data-q-state>Waiting</span></td>
+              </tr>
+              <tr class="q-row" data-q-row="6">
+                <td>6</td>
+                <td>Mitu Das</td>
+                <td>Walk-in</td>
+                <td><span class="badge wn" data-q-state>Waiting</span></td>
+              </tr>
+              <tr class="q-row" data-q-row="7">
+                <td>7</td>
+                <td>Rahim Uddin</td>
+                <td>Appointment 10:30</td>
+                <td><span class="badge wn" data-q-state>Waiting</span></td>
+              </tr>
+              <tr class="q-row" data-q-row="8">
+                <td>8</td>
+                <td>Karim Sheikh</td>
+                <td>Walk-in</td>
+                <td><span class="badge wn" data-q-state>Waiting</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="hint">A serial number is given when the patient checks in at the desk. Patients and the waiting-room screen see numbers only, never names. The patient names are visible on this page only.</p>
+          <form class="inline-form" data-q-form="reset" method="post">
+            <input name="csrf_token" type="hidden" value=""><button class="btn s o" name="action" type="submit" value="reset_demo">Reset demo queue</button> <span class="hint">Demo only. Remove this button in the PHP stage.</span>
+          </form>
+        </section>
+        <div class="grid g32 stack">
+          <section class="card">
+            <h2>Appointments today</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Serial</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col">Check-in</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>3</b></td>
+                  <td>09:00</td>
+                  <td>Mahmud Hasan</td>
+                  <td>Check-up</td>
+                  <td><span class="badge ok">Arrived</span></td>
+                  <td><span class="badge ok" data-q-doctor="nusrat" data-q-state-of="3">Completed</span></td>
+                  <td><a href="doctor-patient-history.html">View</a></td>
+                </tr>
+                <tr>
+                  <td><b>7</b></td>
+                  <td>10:30</td>
+                  <td>Rahim Uddin</td>
+                  <td>Follow-up</td>
+                  <td><span class="badge ok">Arrived</span></td>
+                  <td><span class="badge wn" data-q-doctor="nusrat" data-q-state-of="7">Waiting</span></td>
+                  <td><a class="btn s" href="doctor-patient-visit.html">Start visit</a></td>
+                </tr>
+                <tr>
+                  <td class="mut">Not yet</td>
+                  <td>11:00</td>
+                  <td>Sadia Islam</td>
+                  <td>Consultation</td>
+                  <td><span class="badge gy">Not arrived</span></td>
+                  <td><span class="badge in">Scheduled</span></td>
+                  <td><a class="btn s" href="doctor-patient-visit.html">Start visit</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="card">
+            <h2>Results ready</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Test</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="doctor-patient-history.html">Mahmud Hasan</a></td>
+                  <td>Blood glucose (LT-2039)</td>
+                  <td><span class="badge rd">Critical</span></td>
+                  <td>
+                    <form class="inline-form" method="post">
+                      <input name="csrf_token" type="hidden" value=""><button class="btn s" name="action" type="submit" value="acknowledge">Acknowledge</button><input name="id" type="hidden" value="2">
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint">A critical result stays here until you acknowledge it.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/queue.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

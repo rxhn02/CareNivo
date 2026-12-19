@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Request LT-2041 · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../lab/css/lab.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="lab-requests.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        LAB TECHNICIAN PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a aria-current="page" class="on" href="lab-requests.html">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Requests
+        </a>
+        <a href="lab-reports.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Report history
+        </a>
+        <a href="lab-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041"><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Request LT-2041</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              S
+            </div>
+            <div>
+              Sabbir Hossain<small>Lab technician</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Request LT-2041</h1>
+        <p class="sub">Blood count · requested by Dr. Nusrat Jahan</p>
+        <div class="pt">
+          <div>
+            <small>Patient</small><b>Rahim Uddin</b>
+          </div>
+          <div>
+            <small>Health card</small><b>CN-4821-7390</b>
+          </div>
+          <div>
+            <small>Age and sex</small><b>28, Male</b>
+          </div>
+          <div>
+            <small>Test</small><b>Blood count</b>
+          </div>
+          <span class="badge gy">Routine</span>
+        </div>
+        <section class="card">
+          <h2>Progress</h2>
+          <div class="steps">
+            <div class="done">
+              Requested
+            </div>
+            <div class="done">
+              Sample taken
+            </div>
+            <div class="now">
+              Processing
+            </div>
+            <div class="">
+              Verified
+            </div>
+            <div class="">
+              Released
+            </div>
+          </div>
+        </section>
+        <div class="grid g2">
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+            <h2>Sample</h2>
+            <label>Sample ID<input name="sample_id" type="text" value="S-4821-014"></label>
+            <label>Taken at<input name="taken_at" type="datetime-local" value="2026-10-30T09:20"></label>
+            <label>Taken by<input name="taken_by" readonly="" type="text" value="Sabbir Hossain"></label>
+            <div class="acts">
+              <button class="btn" type="submit">Save sample details</button>
+              <a class="btn d" href="#reject">Reject sample</a>
+            </div>
+          </form>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+            <h2>Status</h2>
+            <p><b>Request status</b><br><span class="badge wn">Processing</span></p>
+            <p class="hint">The status changes when you press the buttons on this page. It cannot be picked by hand.</p>
+            <label>Note for this request<textarea maxlength="1000" name="note"></textarea></label>
+            <button class="btn o" type="submit">Save note</button>
+          </form>
+        </div>
+        <form class="card" method="post">
+          <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+          <h2>Results</h2>
+          <p>Units and ranges come from the test list. The flag is set automatically.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Result</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Reference range</th>
+                <th scope="col">Flag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hemoglobin</td>
+                <td><input aria-label="Hemoglobin Result" name="hemoglobin_result" type="text" value="13.5"></td>
+                <td>g/dL</td>
+                <td>13.5 - 17.5</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+              <tr>
+                <td>WBC</td>
+                <td><input aria-label="WBC Result" name="wbc_result" type="text" value="12.4"></td>
+                <td>x10^9/L</td>
+                <td>4.0 - 11.0</td>
+                <td><span class="badge wn">High</span></td>
+              </tr>
+              <tr>
+                <td>Platelets</td>
+                <td><input aria-label="Platelets Result" name="platelets_result" type="text" value="250"></td>
+                <td>x10^9/L</td>
+                <td>150 - 400</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="hint">Reference ranges are for a male patient aged 18 or over. The test list keeps one range for each sex.</p>
+          <p class="hint">Draft saved automatically. Last saved at 09:42.</p>
+          <label>Report title<input name="report_title" type="text" value="Blood count report"></label>
+          <div class="drop">
+            Drag a PDF or image here, or choose a file<br><span class="hint">PDF, JPG or PNG, up to 10 MB</span>
+          </div>
+        </form>
+        <div class="grid g2">
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+            <h2>Before you release</h2>
+            <ul class="feed">
+              <li><span class="badge ok">Done</span> All results entered</li>
+              <li><span class="badge ok">Done</span> Units and ranges match the test list</li>
+              <li><span class="badge wn">Waiting</span> Checked by a second technician</li>
+            </ul>
+            <p class="hint">A second technician must open this request and press "I checked this report". You cannot check your own work.</p>
+            <div class="acts">
+              <button class="btn o" name="action" type="submit" value="save_draft">Save draft</button>
+              <button class="btn o" name="action" type="submit" value="ask_for_second_check">Ask for second check</button>
+              <button class="btn" disabled="" name="action" type="submit" value="release_report">Release report</button>
+            </div>
+            <p class="hint">Release unlocks after the second technician checks the report.</p>
+            <details class="override">
+              <summary>Emergency release (head technician or administrator)</summary>
+              <p class="mut">Use only when no second technician is working. Your reason is saved in the activity log and the doctor is told.</p>
+              <label>Reason<textarea maxlength="1000" name="reason"></textarea></label>
+              <button class="btn d s" name="action" type="submit" value="release_with_override">Release with override</button>
+            </details>
+          </form>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+            <h2>Critical value call log</h2>
+            <p>Fill this in only if a result is marked Critical. A critical report cannot be released until this is saved.</p>
+            <label>
+              Doctor informed
+              <select name="doctor_informed_id">
+                <option value="">Select a doctor</option>
+                <option>Dr. Nusrat Jahan (requested the test)</option>
+              </select>
+            </label>
+            <label>Time informed<input name="time_informed" type="datetime-local"></label>
+            <button class="btn o" type="submit">Save call log</button>
+          </form>
+        </div>
+        <div class="modal" id="reject">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="reject-title" aria-modal="true" class="box" role="dialog">
+            <form action="lab-requests.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="request_id" type="hidden" value="2041">
+              <h2 id="reject-title">Reject this sample</h2>
+              <label>
+                Reason
+                <select name="reason">
+                  <option>Not enough sample</option>
+                  <option>Wrong container</option>
+                  <option>Sample damaged</option>
+                </select>
+              </label>
+              <p class="mut">The doctor and patient are asked for a new sample.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Cancel</a>
+                <button class="btn d" type="submit">Reject sample</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../lab/js/lab.js"></script>
+  </body>
+</html>

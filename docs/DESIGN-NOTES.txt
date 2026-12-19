@@ -1,0 +1,93 @@
+NOTE: this is the original design README. The file names it lists are now inside role folders
+(patient/, doctor/, lab/, admin/, shared/). The rules and the list of fixes below are still valid.
+
+CareNivo UI (HTML and CSS, ready for PHP and MySQL)
+
+How to open it
+1. Unzip the folder.
+2. Double-click index.html (the home page), or pages.html to see every page.
+3. Click the buttons to move between pages.
+   The forms send their data to the next page only to show the flow. They do not save anything yet.
+
+Files
+- patient.css    patient pages + every page seen before sign-in (index, login, register, help, terms, privacy, errors)
+- doctor.css     doctor pages
+- lab.css        lab technician pages
+- admin.css      administrator pages
+                 (each file is complete on its own; a class name guide is at the top of each)
+- patient.js     small helpers: show/copy health card, booking summary, password match, Esc closes pop-ups
+- offline.js     shows a red bar when the internet is lost
+- *.html         one file per screen. Names start with the user type: patient-, doctor-, lab-, admin-
+- form-fields.txt   every form and its field names (use them as MySQL column names and $_POST names)
+- backend-checklist.txt   26 rules the PHP code must enforce, each with a test
+
+Naming rules (the same everywhere)
+- Field names are lower case with underscores: full_name, date_of_birth, appointment_time.
+- A field that holds the id of another table ends with _id: doctor_id, test_id, laboratory_id.
+- Rows of a table get a number: medicine_1, dose_1, medicine_2 ... (loop in PHP).
+- Weekly hours use the day first: sunday_from, sunday_to, sunday_break, sunday_slot, sunday_working.
+- Buttons that share one form send name="action" with a value such as save_draft or release_report.
+- Search and filter forms use GET (the words are in the address bar). All other forms use POST.
+- Filter buttons and tabs are links with ?filter=... or ?status=... or ?page=...
+
+What changed in the patient review (latest)
+Found by using every patient page as Rahim Uddin:
+- Banners "up to 2 hours" / "90 days" were stretched across the page: fixed (appointments x3, sharing).
+- Search bars (Find a doctor, My records) and all forms: boxes and drop-downs now have the same height.
+- Show number / Copy on the home page did nothing: now work (number hides again after 15 seconds).
+- Print on prescription and lab report submitted a form: now a plain Print button.
+- Profile showed "Personal details saved" on first open: removed. Email is type=email, blood groups complete,
+  Add allergy is one row, and an allergy is marked inactive (with a confirm pop-up) instead of deleted.
+- Notifications: Mark all as read is a POST form, each line opens its page, unread count on the chip.
+- Every Book button opened Dr. Nusrat Jahan: now ?doctor_id=... picks the doctor; the Summary follows the choices;
+  no time is pre-selected; booked times match the doctor's day (09:00, 10:30, 11:00).
+- Reschedule opened the booking page: new patient-reschedule.html.
+- View on completed visits opened the upcoming visit: new patient-visit.html and patient-visit-2.html;
+  the 8 Oct prescription now has its own page (patient-prescription-2.html).
+- Doctor list pager pointed nowhere: "Showing 1 to 3 of 3".
+- Dates that clashed: the account is created 05 Oct (first visit 08 Oct); lipid report v1 is 13 Oct (after the 12 Oct visit);
+  the doctor opened it on 14 Oct.
+- Sign-in, forgot, reset, set-password pages: fields are required; the locked page no longer posts Sign in to forgot.html;
+  "Wrong email? Change it" goes to register.html; passwords must match.
+- Home page cards have equal height; Help cards spacing; short public pages keep the footer at the bottom.
+
+What changed in the earlier version (the design is the same)
+Forms
+- Every field is inside a real <form>, has a name, the right type (date, number, tel, email, password)
+  and required / minlength / pattern where it makes sense.
+- Day and time choices on the booking pages are radio buttons now, so one can really be picked.
+- Sign out is a POST button. Single buttons (Resend, Acknowledge) have their own small form.
+- Every POST form has a hidden csrf_token and, where needed, a hidden id (patient_id, request_id ...).
+- Pop-ups have role="dialog", a title for screen readers, and close when the dark area is clicked.
+  The "Remove access" pop-up now says which doctor.
+Content that did not match (found by using the pages as a patient, a doctor, a lab technician and the administrator)
+- Booking: the times Rahim and Sadia already have (10:30 and 11:00) are crossed out, 11:15 is the next free time.
+- Appointments: Upcoming, Completed and Cancelled are separate pages. Cancelled shows an empty message.
+- The 12 Oct visit with Dr. Nusrat Jahan is in the appointment and record lists.
+- Lipid test LT-2037 was asked for by Dr. Nusrat Jahan (the patient never saw Dr. Tanvir Hasan).
+- The fasting message was shown after the sample was taken. It now says the sample was taken.
+- Admin pages: a doctor who treated a patient cannot have a pending invitation, so the pending
+  example is now Dr. Imran Kabir. Rubel's invitation date, the lipid test date, the settings date and
+  the registration date now agree with each other. Admin pages no longer say "critical".
+- Doctor Today is sorted by time. The "set your weekly hours" box is commented out (show it only when no hours exist).
+- Lab request: the status cannot be chosen by hand, the "checked by" list is gone (a second technician
+  checks in their own login), the critical call log asks for a doctor from a list, and the hemoglobin
+  range is the male range for this male patient. The test list has a Sex column for ranges.
+- Numbers that come from Settings (90 days, 2 hours, 48 hours, 15 minutes, 15-minute) are inside
+  <span data-setting="access_days"> and similar tags, so PHP can print the real value.
+Other
+- A red number on the bell shows unread notifications. Small screens (under 900px) get a one-column layout.
+- Tables have scope="col" on the headings.
+
+How to move to PHP (suggested order)
+1. Copy the sidebar and the top bar into includes/sidebar.php and includes/top.php, then use include.
+2. Rename the .html files to .php one by one and change the links.
+3. Design the MySQL tables with the field names in form-fields.txt as column names.
+4. Make includes/db.php with PDO. Always use prepared statements: $stmt = $pdo->prepare("... WHERE id = ?");
+5. Change each form action to its PHP page, read $_POST['field_name'] and save it.
+6. Store passwords with password_hash() and check them with password_verify().
+7. Start every page with session_start() and a role check. Go through backend-checklist.txt rule by rule.
+
+Placeholders to replace before any real use
+- support@carenivo.test, 01700-000000, the terms and privacy text (needs legal review).
+- Google Fonts is loaded from the internet. For real use, keep a copy of the font in the project.

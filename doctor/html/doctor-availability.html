@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Availability · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a aria-current="page" class="on" href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Availability</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Availability</h1>
+        <p class="sub">Patients can only book the hours you set here.</p>
+        <div class="grid g21 stack">
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Weekly hours</h2>
+            <table class="week">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Working</th>
+                  <th scope="col">From</th>
+                  <th scope="col">To</th>
+                  <th scope="col">Break</th>
+                  <th scope="col">Slot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sunday</td>
+                  <td><input aria-label="Sunday Working" checked="" name="sunday_working" type="checkbox"></td>
+                  <td><input aria-label="Sunday From" name="sunday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Sunday To" name="sunday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Sunday Break" name="sunday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Sunday Slot" name="sunday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Monday</td>
+                  <td><input aria-label="Monday Working" checked="" name="monday_working" type="checkbox"></td>
+                  <td><input aria-label="Monday From" name="monday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Monday To" name="monday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Monday Break" name="monday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Monday Slot" name="monday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Tuesday</td>
+                  <td><input aria-label="Tuesday Working" checked="" name="tuesday_working" type="checkbox"></td>
+                  <td><input aria-label="Tuesday From" name="tuesday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Tuesday To" name="tuesday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Tuesday Break" name="tuesday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Tuesday Slot" name="tuesday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Wednesday</td>
+                  <td><input aria-label="Wednesday Working" checked="" name="wednesday_working" type="checkbox"></td>
+                  <td><input aria-label="Wednesday From" name="wednesday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Wednesday To" name="wednesday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Wednesday Break" name="wednesday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Wednesday Slot" name="wednesday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Thursday</td>
+                  <td><input aria-label="Thursday Working" checked="" name="thursday_working" type="checkbox"></td>
+                  <td><input aria-label="Thursday From" name="thursday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Thursday To" name="thursday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Thursday Break" name="thursday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Thursday Slot" name="thursday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Friday</td>
+                  <td><input aria-label="Friday Working" name="friday_working" type="checkbox"></td>
+                  <td><input aria-label="Friday From" name="friday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Friday To" name="friday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Friday Break" name="friday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Friday Slot" name="friday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Saturday</td>
+                  <td><input aria-label="Saturday Working" name="saturday_working" type="checkbox"></td>
+                  <td><input aria-label="Saturday From" name="saturday_from" type="time" value="09:00"></td>
+                  <td><input aria-label="Saturday To" name="saturday_to" type="time" value="13:00"></td>
+                  <td><input aria-label="Saturday Break" name="saturday_break" placeholder="None" type="text"></td>
+                  <td>
+                    <select aria-label="Saturday Slot" name="saturday_slot">
+                      <option>15 min</option>
+                      <option>30 min</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p><button class="btn" type="submit">Save weekly hours</button></p>
+          </form>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Days off</h2>
+            <div class="f2">
+              <label>From<input name="day_off_from" type="date"></label>
+              <label>To<input name="day_off_to" type="date"></label>
+            </div>
+            <label>Reason<input name="reason" type="text" value="Conference"></label>
+            <button class="btn o" type="submit">Add days off</button>
+            <p class="hint">Patients booked on these days get an email and a notification asking them to reschedule.</p>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

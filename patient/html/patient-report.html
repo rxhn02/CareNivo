@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Lab report · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a aria-current="page" class="on" href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Lab report</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Lab report</h1>
+        <p class="sub">Lipid profile · LT-2037 · Version 2 · Revised 15 Oct 2026</p>
+        <details class="version">
+          <summary><span class="badge wn">Revised</span> Showing Version 2 (latest) <span class="viewlink">Version history</span></summary>
+          <ul>
+            <li><b>Version 1</b> was released on 13 Oct 2026.</li>
+            <li><b>Version 2</b> was released on 15 Oct 2026.</li>
+            <li><b>Reason:</b> corrected unit of measurement.</li>
+            <li><b>Corrected by:</b> Sabbir Hossain.</li>
+            <li>Version 1 is kept in history.</li>
+          </ul>
+        </details>
+        <div class="card rx">
+          <h2>CareNivo Lab</h2>
+          <p class="mut">Report for Rahim Uddin, 28 · CN-4821-7390 · Requested by Dr. Nusrat Jahan</p>
+          <hr>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Result</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Reference range</th>
+                <th scope="col">Flag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total cholesterol</td>
+                <td>195</td>
+                <td>mg/dL</td>
+                <td>below 200</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+              <tr>
+                <td>LDL cholesterol</td>
+                <td>118</td>
+                <td>mg/dL</td>
+                <td>below 130</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+              <tr>
+                <td>HDL cholesterol</td>
+                <td>48</td>
+                <td>mg/dL</td>
+                <td>above 40</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+              <tr>
+                <td>Triglycerides</td>
+                <td>160</td>
+                <td>mg/dL</td>
+                <td>below 150</td>
+                <td><span class="badge wn">High</span></td>
+              </tr>
+              <tr>
+                <td>VLDL cholesterol</td>
+                <td>32</td>
+                <td>mg/dL</td>
+                <td>5 - 40</td>
+                <td><span class="badge ok">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><b>What changed in version 2</b><br>The unit for all values changed from mmol/L to mg/dL. The test results were not changed.</p>
+          <p><b>Lab note</b><br>Triglycerides are slightly high. Please discuss with your doctor.</p>
+        </div>
+        <div class="acts noprint">
+          <button class="btn" onclick="window.print()" type="button">Print</button>
+          <a class="btn o" href="patient-labtests.html">Back to lab tests</a>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>My profile · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a aria-current="page" class="on" href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / My profile</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>My profile</h1>
+        <p class="sub">Keep your contact and health details up to date.</p>
+        <div class="grid g2">
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Personal information</h2>
+            <!-- PHP later: after a successful save, show this box once
+            <div class="alert good" role="status">
+              <span>Personal details saved.</span>
+            </div>
+            -->
+            <div class="f2">
+              <label>Full name<input autocomplete="name" maxlength="100" name="full_name" required="" type="text" value="Rahim Uddin"></label>
+              <label>Email<input autocomplete="email" maxlength="120" name="email" required="" type="email" value="rahim.uddin@example.com"><span class="hint">If you change it, we send a link to confirm the new address.</span></label>
+              <label>Date of birth<input autocomplete="bday" name="date_of_birth" required="" type="date" value="1998-03-14"></label>
+              <label>Phone<input autocomplete="tel" name="phone" pattern="01[0-9]{9}" required="" title="11 digits, starting with 01" type="tel" value="01712345678"></label>
+            </div>
+            <label>Address<input autocomplete="address-line1" maxlength="200" name="address" type="text" value="House 12, Road 5, Dhanmondi, Dhaka"></label>
+            <button class="btn" type="submit">Save changes</button>
+          </form>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Health details</h2>
+            <label>
+              Blood group
+              <select name="blood_group">
+                <option value="unknown">Unknown</option>
+                <option value="a_pos">A+</option>
+                <option value="a_neg">A-</option>
+                <option selected="" value="b_pos">B+</option>
+                <option value="b_neg">B-</option>
+                <option value="ab_pos">AB+</option>
+                <option value="ab_neg">AB-</option>
+                <option value="o_pos">O+</option>
+                <option value="o_neg">O-</option>
+              </select>
+            </label>
+            <label>Emergency contact<input maxlength="100" name="emergency_contact" type="text" value="Karim Uddin"></label>
+            <label>Emergency phone<input autocomplete="tel" name="emergency_phone" pattern="01[0-9]{9}" title="11 digits, starting with 01" type="tel" value="01812345678"></label>
+            <button class="btn" type="submit">Save health details</button>
+          </form>
+        </div>
+        <form class="card" method="post">
+          <input name="csrf_token" type="hidden" value="">
+          <h2>Appointment reminders</h2>
+          <p>We send a text message to <b>01712345678</b>, the phone number in your personal information.</p>
+          <label class="chk"><input checked data-reminder-master name="sms_reminders" type="checkbox" value="1"><span><b>Send me SMS reminders about my appointments</b></span></label>
+          <label class="chk"><input checked data-reminder-part name="remind_1day" type="checkbox" value="1"><span>1 day before the appointment</span></label>
+          <label class="chk"><input checked data-reminder-part name="remind_1hour" type="checkbox" value="1"><span>1 hour before the appointment</span></label>
+          <p class="hint">The text has the doctor, the day, the time and the room. It never says why you are visiting. Your phone company may charge for text messages. You can turn this off at any time, and no reminder is sent after you save. A visit booked less than 1 day ahead gets only the 1 hour reminder.</p>
+          <button class="btn" type="submit">Save reminder settings</button>
+        </form>
+        <section class="card">
+          <h2>Allergies</h2>
+          <p>Doctors see this list before they prescribe medicine.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Allergen</th>
+                <th scope="col">Reaction</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Status</th>
+                <th scope="col">Source</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Penicillin</td>
+                <td>Rash and swelling</td>
+                <td><span class="badge rd">Severe</span></td>
+                <td><span class="badge ok">Active</span></td>
+                <td><span class="badge gy">Patient reported</span></td>
+                <td><a class="btn d s" href="#inactive-1">Mark inactive</a></td>
+              </tr>
+              <tr>
+                <td>Dust</td>
+                <td>Sneezing</td>
+                <td><span class="badge gy">Mild</span></td>
+                <td><span class="badge ok">Active</span></td>
+                <td><span class="badge in">Doctor verified</span></td>
+                <td><span class="mut">Ask your doctor</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <form class="addrow" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h3>Add an allergy</h3>
+            <label>Allergen<input maxlength="100" name="allergen" required="" type="text"></label>
+            <label>Reaction<input maxlength="200" name="reaction" type="text"></label>
+            <label>
+              Severity
+              <select name="severity">
+                <option value="mild">Mild</option>
+                <option value="moderate">Moderate</option>
+                <option value="severe">Severe</option>
+              </select>
+            </label>
+            <button class="btn o" type="submit">Add allergy</button>
+          </form>
+        </section>
+        <div class="grid g2">
+          <section class="card">
+            <h2>Account</h2>
+            <p><b>Health card</b><br><span class="mut">CN-4821-7390</span></p>
+            <p><b>Status</b><br><span class="mut">Active</span></p>
+          </section>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Change password</h2>
+            <label>Current password<input autocomplete="current-password" name="current_password" required="" type="password"></label>
+            <label>New password<input autocomplete="new-password" minlength="10" name="new_password" required="" type="password"><span class="hint">At least 10 characters, not a common password</span></label>
+            <label>Confirm new password<input autocomplete="new-password" minlength="10" name="new_password_confirm" required="" type="password"></label>
+            <button class="btn o" type="submit">Update password</button>
+          </form>
+        </div>
+        <div class="modal" id="inactive-1">
+          <a aria-label="Close" class="modal-close" href="#close"></a>
+          <div aria-labelledby="inactive-1-title" aria-modal="true" class="box" role="dialog">
+            <form action="patient-profile.html" method="post">
+              <input name="csrf_token" type="hidden" value=""><input name="allergy_id" type="hidden" value="1">
+              <h2 id="inactive-1-title">Mark Penicillin as no longer active?</h2>
+              <p class="mut">Doctors will stop seeing it as an active allergy. It stays in your history. If you are not sure, ask your doctor first.</p>
+              <div class="acts">
+                <a class="btn o" href="#close">Keep it active</a>
+                <button class="btn d" name="action" type="submit" value="mark_allergy_inactive">Mark inactive</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

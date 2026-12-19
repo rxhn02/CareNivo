@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Reschedule appointment · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../patient/css/patient.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="patient-dashboard.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        PATIENT PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="patient-dashboard.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home
+        </a>
+        <a href="patient-doctors.html">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"/></svg>Find a doctor
+        </a>
+        <a aria-current="page" class="on" href="patient-appointments.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Appointments
+        </a>
+        <a href="patient-records.html">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>My records
+        </a>
+        <a href="patient-sharing.html">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Who can see my records
+        </a>
+        <a href="patient-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Reschedule appointment</span>
+        <div class="rt">
+          <a aria-label="Notifications, 2 unread" class="bell" href="patient-notifications.html"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bell-count">2</span></a>
+          <div class="user">
+            <div class="av">
+              R
+            </div>
+            <div>
+              Rahim Uddin<small>Patient</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Reschedule appointment</h1>
+        <p class="sub">Choose a new day and a free time. Your current visit stays until you confirm.</p>
+        <div class="alert i">
+          <span><b>Current visit:</b> Sun 1 Nov 2026 at 10:30 with Dr. Nusrat Jahan. You can reschedule up to <span data-setting="cancel_hours">2</span> hours before the visit.</span>
+        </div>
+        <div class="grid g21">
+          <form action="patient-appointments.html" class="card" data-booking="" method="post">
+            <input name="csrf_token" type="hidden" value="">
+            <h2>Choose a slot</h2>
+            <input name="doctor_id" type="hidden" value="1">
+            <input name="appointment_id" type="hidden" value="1">
+            <p class="label">Doctor</p>
+            <p class="mut" style="margin:-6px 0 16px">Dr. Nusrat Jahan · General medicine</p>
+            <p class="label" id="appointment_date-label">Day</p>
+            <div aria-labelledby="appointment_date-label" class="days" role="radiogroup">
+              <label><input checked="" data-label="Sun 1 Nov 2026" name="appointment_date" type="radio" value="sun_1_nov"><span>Sun 1 Nov</span></label>
+              <label><input data-label="Mon 2 Nov 2026" name="appointment_date" type="radio" value="mon_2_nov"><span>Mon 2 Nov</span></label>
+              <label><input data-label="Tue 3 Nov 2026" name="appointment_date" type="radio" value="tue_3_nov"><span>Tue 3 Nov</span></label>
+              <label><input data-label="Wed 4 Nov 2026" name="appointment_date" type="radio" value="wed_4_nov"><span>Wed 4 Nov</span></label>
+              <label><input data-label="Thu 5 Nov 2026" name="appointment_date" type="radio" value="thu_5_nov"><span>Thu 5 Nov</span></label>
+            </div>
+            <p class="label" id="appointment_time-label">Time (<span data-setting="slot_minutes">15</span>-minute slots, 09:00 to 13:00)</p>
+            <div aria-labelledby="appointment_time-label" class="slots" role="radiogroup">
+              <label><input disabled="" name="appointment_time" type="radio" value="09:00"><span class="off">09:00</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="09:15"><span>09:15</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="09:30"><span>09:30</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="09:45"><span>09:45</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="10:00"><span>10:00</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="10:15"><span>10:15</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="10:30"><span class="off">10:30</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="10:45"><span>10:45</span></label>
+              <label><input disabled="" name="appointment_time" type="radio" value="11:00"><span class="off">11:00</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="11:15"><span>11:15</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="11:30"><span>11:30</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="11:45"><span>11:45</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="12:00"><span>12:00</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="12:15"><span>12:15</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="12:30"><span>12:30</span></label>
+              <label><input name="appointment_time" required="" type="radio" value="12:45"><span>12:45</span></label>
+            </div>
+            <p class="hint">Crossed-out times are already booked. 10:30 on Sun 1 Nov is your current visit.</p>
+            <label>Reason for visit<textarea maxlength="1000" name="reason">Follow-up</textarea></label>
+            <div class="acts" style="margin-top:14px">
+              <button class="btn" type="submit">Confirm new time</button>
+              <a class="btn o" href="patient-appointment.html">Keep my current time</a>
+            </div>
+          </form>
+          <div>
+            <section class="card">
+              <h2>New booking</h2>
+              <p><b>Doctor</b><br><span class="mut" id="sum-doctor">Dr. Nusrat Jahan (MBBS, FCPS)</span></p>
+              <p><b>Date</b><br><span class="mut" id="sum-date">Sun 1 Nov 2026</span></p>
+              <p><b>Time</b><br><span class="mut" id="sum-time">Choose a time</span></p>
+              <p><b>Chamber</b><br><span class="mut" id="sum-room">Room 204</span></p>
+              <p><b>Payment</b><br><span class="mut">Due at the clinic: <span id="sum-fee">500</span> BDT</span></p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../patient/js/patient.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Patient: Rahim Uddin · CareNivo</title>
+    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h5l3-8 4 16 3-8h5' fill='none' stroke='%23007f78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="../../doctor/css/doctor.css" rel="stylesheet">
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="doctor-today.html"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>CareNivo</a>
+      <div class="role">
+        DOCTOR PORTAL
+      </div>
+      <nav aria-label="Main menu">
+        <a href="doctor-today.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Today
+        </a>
+        <a aria-current="page" class="on" href="doctor-patients.html">
+          <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M22 21c0-3-2-5-4-5.5"/></svg>My patients
+        </a>
+        <a href="doctor-availability.html">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Availability
+        </a>
+        <a href="doctor-profile.html">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My profile
+        </a>
+      </nav>
+      <div class="foot">
+        <nav aria-label="Help and sign out">
+          <a href="../../shared/html/help.html">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Help
+          </a>
+          <form action="../../shared/html/login.html" class="logout-form" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1"><button name="action" type="submit" value="sign_out"><svg viewBox="0 0 24 24"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+          </form>
+        </nav>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <span>CareNivo / Patient: Rahim Uddin</span>
+        <div class="rt">
+          <div class="user">
+            <div class="av">
+              N
+            </div>
+            <div>
+              Dr. Nusrat Jahan<small>Doctor</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <h1>Patient: Rahim Uddin</h1>
+        <p class="sub">Write the visit note and finish the appointment.</p>
+        <div class="pt">
+          <div>
+            <small>Patient</small><b>Rahim Uddin</b>
+          </div>
+          <div>
+            <small>Health card</small><b>CN-4821-7390</b>
+          </div>
+          <div>
+            <small>Age and sex</small><b>28, Male</b>
+          </div>
+          <div>
+            <small>Allergies</small><b>Penicillin (severe)</b>
+          </div>
+          <span class="badge ok">Access: visit on 1 Nov 2026</span>
+        </div>
+        <div class="tabs">
+          <a href="doctor-patient-history.html">History</a>
+          <a class="on" href="doctor-patient-visit.html">Visit note</a>
+          <a href="doctor-patient-prescription.html">Prescription</a>
+          <a href="doctor-patient-test.html">Test request</a>
+          <a href="doctor-patient-report.html">Outside report</a>
+          <a href="doctor-patient-schedule.html">Schedule follow-up</a>
+        </div>
+        <div class="grid g21">
+          <form action="doctor-today.html" class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+            <h2>Consultation</h2>
+            <label>Complaint<textarea maxlength="1000" name="complaint"></textarea></label>
+            <label>Findings<textarea maxlength="1000" name="findings"></textarea></label>
+            <label>Diagnosis<input name="diagnosis" type="text"></label>
+            <label>Plan<textarea maxlength="1000" name="plan"></textarea></label>
+            <label>
+              Follow-up
+              <select name="follow_up">
+                <option>None</option>
+                <option>In 1 week</option>
+                <option>In 2 weeks</option>
+                <option>In 1 month</option>
+              </select>
+            </label>
+            <p class="hint">Your draft is saved automatically while you type.</p>
+            <div class="acts">
+              <button class="btn o" name="action" type="submit" value="save_draft">Save draft</button>
+              <button class="btn" name="action" type="submit" value="complete_and_sign_visit">Complete and sign visit</button>
+            </div>
+            <p class="hint">After you sign, the note is locked. Later changes are saved as amendments with a reason.</p>
+          </form>
+          <form class="card" method="post">
+            <input name="csrf_token" type="hidden" value=""><input name="patient_id" type="hidden" value="1">
+            <h2>Appointment</h2>
+            <p><b>Time</b><br><span class="mut">Today, 10:30</span></p>
+            <p><b>Reason</b><br><span class="mut">Follow-up</span></p>
+            <label>
+              Outcome
+              <select name="outcome">
+                <option>Completed</option>
+                <option>Patient did not come (no-show)</option>
+              </select>
+            </label>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script src="../../shared/js/offline.js"></script>
+    <script src="../../shared/js/demo-forms.js"></script>
+    <script src="../../doctor/js/doctor.js"></script>
+  </body>
+</html>

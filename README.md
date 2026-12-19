@@ -33,6 +33,18 @@ docs/   GITHUB-GUIDE.md, PHP-MVC-PLAN.md, QUEUE-AND-SMS-PLAN.md, COMPLIANCE-CHEC
 - Or run `python3 -m http.server` in this folder and open http://localhost:8000
 - Online (the live show): see `docs/GITHUB-GUIDE.md`, part D.
 
+## Demo accounts for the live show
+There are no real accounts in the HTML stage. On the login page the **email decides which portal opens**, and **any password works** (nothing is checked or stored). The login page also lists these four with a **Fill in** button.
+
+| Member | Role | Demo email | Opens |
+|---|---|---|---|
+| Raihan | Patient | `raihan@carenivo.test` | patient home |
+| Pranto | Doctor | `pranto@carenivo.test` | doctor Today page |
+| Jannat | Lab technician | `jannat@carenivo.test` | lab requests |
+| Irfan | Administrator | `irfan@carenivo.test` | admin home |
+
+These emails are fake on purpose (`.test` addresses cannot receive mail). Never put a real password or a real Gmail address in the code or in this file: this repository is public. Real accounts, with passwords saved scrambled in MySQL, come in the PHP stage.
+
 ## New: live queue and SMS reminders
 - **Live queue (which serial is running now).** The doctor presses **Call next patient** on the Today page. The patient's appointment page, the patient home page and the waiting-room screen (`shared/html/queue-screen.html`) change at once. Names are never shown to patients or on the screen.
 - **SMS reminders, 1 day and 1 hour before a visit.** Settings in **My profile**, an optional box at registration (not ticked), what was sent on the appointment page, the log and the two times for the administrator (`admin-messages.html`, `admin-settings.html`).

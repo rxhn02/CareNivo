@@ -1514,3 +1514,9 @@ body:has(> .pubfoot) > .pubfoot {
 .qs-next { font-size:22px; font-weight:600; margin:6px 0 0 }
 .qs-demo { margin-top:28px; border:2px dashed var(--line); border-radius:12px; padding:14px 18px; background:#fff }
 .qs-demo h2 { margin:0 0 4px; font-size:18px }
+
+/* DEMO ACCOUNTS BOX on the login page (HTML stage only) */
+.demo-box { margin-top:22px; border:2px dashed var(--line); border-radius:12px; padding:14px 16px; background:#fff }
+.demo-box h2 { margin:0 0 4px; font-size:16px }
+.demo-box table { margin-top:8px }
+.demo-box td, .demo-box th { padding:8px 6px }

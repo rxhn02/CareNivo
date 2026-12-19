@@ -19,7 +19,7 @@
       </div>
       <div class="pane">
         <div class="box1">
-          <form action="../../patient/html/patient-dashboard.html" method="post">
+          <form action="../../patient/html/patient-dashboard.html" data-demo-login method="post">
             <input name="csrf_token" type="hidden" value="">
             <h1>Welcome back</h1>
             <p class="sub">Sign in to your CareNivo account.</p>
@@ -31,6 +31,41 @@
             <p class="alt">Doctors and lab staff: your account is created by the administrator. Use the link in your invitation email.</p>
             <p class="alt">Need help? <a href="help.html">Contact support</a></p>
           </form>
+        <section aria-labelledby="demo-title" class="demo-box">
+          <h2 id="demo-title">Demo accounts for the live show</h2>
+          <p class="hint">This stage has no real accounts. The email decides which portal opens, and any password works. Real sign-in comes with PHP and MySQL.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Email</th>
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Patient</td>
+                <td>raihan@carenivo.test</td>
+                <td><button class="btn s o" data-demo-fill="raihan@carenivo.test" type="button">Fill in</button></td>
+              </tr>
+              <tr>
+                <td>Doctor</td>
+                <td>pranto@carenivo.test</td>
+                <td><button class="btn s o" data-demo-fill="pranto@carenivo.test" type="button">Fill in</button></td>
+              </tr>
+              <tr>
+                <td>Lab technician</td>
+                <td>jannat@carenivo.test</td>
+                <td><button class="btn s o" data-demo-fill="jannat@carenivo.test" type="button">Fill in</button></td>
+              </tr>
+              <tr>
+                <td>Administrator</td>
+                <td>irfan@carenivo.test</td>
+                <td><button class="btn s o" data-demo-fill="irfan@carenivo.test" type="button">Fill in</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
         </div>
       </div>
     </div>

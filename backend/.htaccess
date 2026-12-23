@@ -1,0 +1,17 @@
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} ^(.*/)[^/]+$
+RewriteRule ^index\.html$ %1index.php [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)shared/html/[^/]+$
+RewriteRule ^shared/html/queue-screen\.html$ %1public/index.php?action=waiting [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)shared/html/[^/]+$
+RewriteRule ^shared/html/(help|terms|privacy|login|register|forgot)\.html$ %1public/index.php?action=$1 [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)shared/html/[^/]+$
+RewriteRule ^shared/html/(reset|verify-email|set-password|invite-expired|invite-requested)\.html$ %1public/index.php?action=activate [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)shared/html/[^/]+$
+RewriteRule ^shared/html/.*\.html$ %1public/index.php?action=login [R=302,L]
+RewriteCond %{REQUEST_URI} ^(.*/)[^/]+/html/[^/]+$
+RewriteRule ^(patient|doctor|admin|lab)/html/([a-z0-9-]+)\.html$ %1public/index.php?legacy=$2 [R=302,L]
+</IfModule>

@@ -20,7 +20,25 @@ Later, in the PHP stage, this role gets `app/Controllers/DoctorController.php`, 
 - `doctor-patient-visit.html`
 - `doctor-patients.html`
 - `doctor-profile.html`
-- `doctor-today.html`
+- `doctor-today.html
+- `
+  ## Doctor Module
+The Doctor Module is developed as part of the CareNivo project.
+Main features include:
+- Doctor Profile Management
+- Patient Management
+- Patient Medical History
+- Prescription Management
+- Patient Reports
+- Appointment Scheduling
+- Doctor Availability
+
+Technologies Used:
+- HTML
+- CSS
+- JavaScript
+Project files are organized into separate HTML, CSS, and JavaScript folders.
+ 
 
 ## Rules for this folder
 1. File names start with `doctor-`. Do not rename a file, other pages link to it by name.

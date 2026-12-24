@@ -23,6 +23,23 @@ Later, in the PHP stage, this role gets `app/Controllers/AdminController.php`, i
 - `admin-settings.html`
 - `admin-tests.html`
 
+Admin Module
+The Admin Module is developed as part of the CareNivo project.
+Main features include:
+Admin Dashboard Management
+User Account Management
+Doctor Management
+Patient Management
+Lab Technician Management
+User Role Management
+System Monitoring
+Administrative Control
+Technologies Used:
+HTML
+CSS
+JavaScript
+Project files are organized into separate HTML, CSS, and JavaScript folders.
+
 ## Rules for this folder
 1. File names start with `admin-`. Do not rename a file, other pages link to it by name.
 2. Keep every form field name as it is. The names are listed in `docs/form-fields.txt` and become `$_POST` keys and MySQL columns.

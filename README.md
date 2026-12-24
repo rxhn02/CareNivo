@@ -64,3 +64,15 @@ These emails are fake on purpose (`.test` addresses cannot receive mail). Never 
 
 ## Next stage
 Classic PHP MVC with MySQL and PDO. Read `docs/PHP-MVC-PLAN.md` and `docs/backend-checklist.txt`.
+## Patient Module
+
+The Patient module provides the following features:
+
+- Patient appointment booking.
+- Viewing appointment status and details.
+- Accessing medical records.
+- Searching and filtering appointments.
+
+Main files:
+- backend/app/Controllers/PatientController.php
+- backend/app/Views/patient.php
